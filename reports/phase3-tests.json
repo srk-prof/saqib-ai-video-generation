@@ -1,0 +1,64 @@
+{
+  "results": [
+    {
+      "engine": "remotion",
+      "status": "PASS",
+      "output_path": "exports/smoke_remotion_2s_1080x1920_30fps.mp4",
+      "ffprobe_json": "reports/phase3-remotion-ffprobe.json",
+      "size_bytes": 314011,
+      "width": 1080,
+      "height": 1920,
+      "aspect_ratio": "9:16",
+      "fps": 30.0,
+      "nb_frames": 60,
+      "duration_s": 2.0,
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "motion_mads": [
+        1.099,
+        1.079
+      ],
+      "checks": {
+        "container_mp4": true,
+        "video_h264": true,
+        "pix_fmt_yuv420p": true,
+        "resolution_1080x1920": true,
+        "aspect_9_16": true,
+        "fps_30_cfr": true,
+        "frames_60": true,
+        "duration_2s": true,
+        "genuine_motion": true
+      }
+    },
+    {
+      "engine": "hyperframes",
+      "status": "PASS",
+      "output_path": "exports/smoke_hyperframes_2s_1080x1920_30fps.mp4",
+      "ffprobe_json": "reports/phase3-hyperframes-ffprobe.json",
+      "size_bytes": 570282,
+      "width": 1080,
+      "height": 1920,
+      "aspect_ratio": "9:16",
+      "fps": 30.0,
+      "nb_frames": 60,
+      "duration_s": 2.0,
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "motion_mads": [
+        3.954,
+        0.355
+      ],
+      "checks": {
+        "container_mp4": true,
+        "video_h264": true,
+        "pix_fmt_yuv420p": true,
+        "resolution_1080x1920": true,
+        "aspect_9_16": true,
+        "fps_30_cfr": true,
+        "frames_60": true,
+        "duration_2s": true,
+        "genuine_motion": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+    <title>SAQIB HyperFrames Smoke Test</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html, body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #070a12;
+        font-family: "Inter", "Roboto", "DejaVu Sans", sans-serif;
+        color: #f8fafc;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        background: radial-gradient(circle at 72% 28%, #1f1b4b 0%, #090d19 56%, #04060b 100%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+      .clip {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+      #ring-wrap {
+        width: 280px;
+        height: 280px;
+        margin-bottom: 72px;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #ring {
+        width: 260px;
+        height: 260px;
+        border-radius: 50%;
+        border: 8px solid #6366f1;
+        border-top-color: #38bdf8;
+        box-shadow: 0 0 64px rgba(99, 102, 241, 0.4);
+      }
+      #eyebrow {
+        font-size: 34px;
+        letter-spacing: 8px;
+        color: #38bdf8;
+        font-weight: 700;
+        margin-bottom: 18px;
+      }
+      #title {
+        font-size: 82px;
+        font-weight: 900;
+        letter-spacing: -2px;
+      }
+      #subtitle {
+        font-size: 32px;
+        letter-spacing: 4px;
+        color: #94a3b8;
+        margin-top: 14px;
+      }
+      #bar-track {
+        width: 720px;
+        height: 16px;
+        border-radius: 8px;
+        background: rgba(148, 163, 184, 0.22);
+        overflow: hidden;
+        margin-top: 68px;
+      }
+      #bar-fill {
+        width: 100%;
+        height: 100%;
+        border-radius: 8px;
+        background: linear-gradient(90deg, #6366f1, #38bdf8);
+        transform-origin: left center;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="smoke-test"
+      data-start="0"
+      data-duration="2"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+    >
+      <div id="scene" class="clip" data-start="0" data-duration="2" data-track-index="1">
+        <div id="ring-wrap">
+          <div id="ring"></div>
+        </div>
+        <div id="eyebrow">SAQIB · PHASE 3</div>
+        <div id="title">HYPERFRAMES</div>
+        <div id="subtitle">SMOKE TEST · 2S · 30 FPS</div>
+        <div id="bar-track">
+          <div id="bar-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const DURATION = 2.0;
+        const ring = document.getElementById("ring");
+        const title = document.getElementById("title");
+        const eyebrow = document.getElementById("eyebrow");
+        const barFill = document.getElementById("bar-fill");
+        const root = document.getElementById("root");
+
+        function easeOutCubic(x) {
+          const c = Math.max(0, Math.min(1, x));
+          return 1 - Math.pow(1 - c, 3);
+        }
+
+        function apply(t) {
+          const time = Math.max(0, Math.min(DURATION, Number(t) || 0));
+          const p = time / DURATION;
+          const enter = easeOutCubic(time / 0.55);
+          const fadeOut = time > 1.72 ? 1 - (time - 1.72) / 0.28 * 0.65 : 1;
+
+          ring.style.transform = `rotate(${(p * 360).toFixed(2)}deg) scale(${(0.76 + 0.24 * enter).toFixed(4)})`;
+          eyebrow.style.transform = `translateY(${((1 - enter) * 24).toFixed(2)}px)`;
+          title.style.transform = `translateY(${((1 - enter) * 40).toFixed(2)}px)`;
+          barFill.style.transform = `scaleX(${(0.06 + 0.94 * p).toFixed(4)})`;
+          root.style.opacity = String(Math.max(0, Math.min(1, enter * fadeOut)).toFixed(4));
+        }
+
+        let currentTime = 0;
+        const timeline = {
+          _paused: true,
+          paused(v) {
+            if (v === undefined) return this._paused;
+            this._paused = Boolean(v);
+            return this;
+          },
+          pause() {
+            this._paused = true;
+            return this;
+          },
+          play() {
+            this._paused = false;
+            return this;
+          },
+          duration() {
+            return DURATION;
+          },
+          totalDuration() {
+            return DURATION;
+          },
+          time(v) {
+            if (v === undefined) return currentTime;
+            currentTime = Math.max(0, Math.min(DURATION, Number(v) || 0));
+            apply(currentTime);
+            return this;
+          },
+          totalTime(v) {
+            return this.time(v);
+          },
+          progress(v) {
+            if (v === undefined) return currentTime / DURATION;
+            return this.time(Number(v) * DURATION);
+          },
+          seek(v) {
+            return this.time(v);
+          },
+        };
+
+        apply(0);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["smoke-test"] = timeline;
+      })();
+    </script>
+  </body>
+</html>

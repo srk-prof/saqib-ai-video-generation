@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0",
   "system": "SAQIB AI VIDEO GENERATION",
-  "phase": "2.0-core-video-editing-engine",
+  "phase": "3.0-remotion-hyperframes",
   "planned_external_repositories": 15,
-  "installed_external_repositories": 4,
-  "remaining_external_repositories": 11,
+  "installed_external_repositories": 6,
+  "remaining_external_repositories": 9,
   "engines": [
     {
       "id": "yt-dlp",
@@ -63,6 +63,45 @@
       "skill_path": ".agents/skills/ffmpeg-usage",
       "cli_adapter": null,
       "smoke_test": "Skill adapted cleanly; role split documented without duplicating primary ffmpeg-skill engine",
+      "status": "installed-verified"
+    },
+    {
+      "id": "remotion",
+      "repository": "https://github.com/remotion-dev/remotion",
+      "version_or_tag": "v4.0.551",
+      "pinned_commit": "455b9cc2ed933e8acc85f79c02adf0abcd83dd67",
+      "license": "Remotion License (Free for individuals/<=3 employees/non-profits/eval; Company License for >3 employees)",
+      "paid_api_required": false,
+      "compute_tier": "cpu-ok",
+      "role": "Programmatic React/TypeScript video rendering engine (kinetic typography, parameterized Reels/Shorts templates, captions)",
+      "skill_path": ".agents/skills/remotion-video-engine",
+      "upstream_skills_integrated": [
+        "remotion-best-practices",
+        "remotion-captions",
+        "remotion-create",
+        "remotion-render"
+      ],
+      "cli_adapter": "engines/remotion/",
+      "smoke_test": "PASS (2.000s 1080x1920 30fps h264/yuv420p, 60 frames, 314011 bytes, --gl=swangle --concurrency=2)",
+      "status": "installed-verified"
+    },
+    {
+      "id": "hyperframes",
+      "repository": "https://github.com/heygen-com/hyperframes",
+      "version_or_tag": "v0.10.69",
+      "pinned_commit": "cd1bfe68fc511ee5f900e29a31ac9a7f65933fc9",
+      "license": "Apache-2.0",
+      "paid_api_required": false,
+      "compute_tier": "cpu-ok",
+      "role": "HTML/CSS/JS headless-Chromium video rendering engine (web-native motion graphics, UI animations, slideshows)",
+      "skill_path": ".agents/skills/hyperframes-video-engine",
+      "upstream_skills_integrated": [
+        "hyperframes",
+        "hyperframes-cli"
+      ],
+      "cli_adapter": "engines/hyperframes/",
+      "doctor_summary": "Required checks passed (2 optional local fallbacks not installed: Kokoro TTS, MusicGen)",
+      "smoke_test": "PASS (2.000s 1080x1920 30fps h264/yuv420p, 60 frames, 570282 bytes, rendered in 7.9s, --no-browser-gpu --workers 2)",
       "status": "installed-verified"
     }
   ]

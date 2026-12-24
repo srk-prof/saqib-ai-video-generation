@@ -1,0 +1,14 @@
+{
+  "name": "saqib-hyperframes-engine",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SAQIB AI VIDEO GENERATION 1.0 — Local CPU-compatible HyperFrames rendering engine",
+  "license": "Apache-2.0",
+  "scripts": {
+    "doctor": "hyperframes doctor",
+    "render:smoke": "hyperframes render smoke -o ../../exports/smoke_hyperframes_2s_1080x1920_30fps.mp4 --fps 30 --workers 2 --no-browser-gpu"
+  },
+  "dependencies": {
+    "hyperframes": "0.10.69"
+  }
+}

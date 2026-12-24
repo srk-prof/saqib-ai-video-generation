@@ -28,6 +28,9 @@ Thumbs.db
 exports/*_preview_*.png
 reports/frames/
 reports/phase2_frames/
+reports/phase3_frames/
+engines/hyperframes/smoke/.hyperframes/
+engines/remotion/.remotion/
 
 # Large model weights & downloaded third-party reference media
 *.pt
