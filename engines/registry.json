@@ -1,0 +1,9 @@
+{
+  "schema_version": "1.0",
+  "system": "SAQIB AI VIDEO GENERATION",
+  "phase": "1.0-foundation",
+  "planned_external_repositories": 15,
+  "installed_external_repositories": 0,
+  "note": "No external GitHub repositories are installed during Phase 1 Foundation Initialization. Each future repo will be registered here with pinned ref, license, compute tier, adapter path, and smoke test status.",
+  "engines": []
+}

@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+export DEBIAN_FRONTEND=noninteractive
+
+# Strip non-interactive early-return guard from ~/.bashrc if present
+if [ -f "$HOME/.bashrc" ]; then
+  sed -i '/case \$- in/,/esac/d' "$HOME/.bashrc" 2>/dev/null || true
+fi
+
+# System packages required for video encoding, probing, font rendering, and JSON checks
+MISSING_APT=()
+command -v ffmpeg >/dev/null 2>&1 || MISSING_APT+=(ffmpeg)
+command -v ffprobe >/dev/null 2>&1 || MISSING_APT+=(ffmpeg)
+command -v fc-list >/dev/null 2>&1 || MISSING_APT+=(fontconfig)
+command -v jq >/dev/null 2>&1 || MISSING_APT+=(jq)
+
+if ! fc-list : family 2>/dev/null | grep -qi '^Inter$'; then
+  MISSING_APT+=(fonts-inter)
+fi
+if ! fc-list : family 2>/dev/null | grep -qi '^Roboto$'; then
+  MISSING_APT+=(fonts-roboto)
+fi
+
+if [ "${#MISSING_APT[@]}" -gt 0 ]; then
+  # Deduplicate package names
+  mapfile -t UNIQUE_APT < <(printf '%s\n' "${MISSING_APT[@]}" | sort -u)
+  if command -v sudo >/dev/null 2>&1 && [ "$(id -u)" -ne 0 ]; then
+    sudo apt-get update -qq
+    sudo apt-get install -y --no-install-recommends "${UNIQUE_APT[@]}"
+  elif [ "$(id -u)" -eq 0 ]; then
+    apt-get update -qq
+    apt-get install -y --no-install-recommends "${UNIQUE_APT[@]}"
+  else
+    echo "ERROR: Missing system packages (${UNIQUE_APT[*]}) and cannot elevate permissions." >&2
+    exit 1
+  fi
+  fc-cache -f >/dev/null 2>&1 || true
+fi
+
+# Python core dependencies for Phase 1 foundation rendering & verification
+python3 -m pip install --quiet --no-input --upgrade -r requirements.txt
+
+# Verify required binaries are accessible
+ffmpeg -version | head -n 1
+ffprobe -version | head -n 1
+python3 -c "import numpy, PIL, scipy; print('Python media stack OK:', numpy.__version__, PIL.__version__, scipy.__version__)"
