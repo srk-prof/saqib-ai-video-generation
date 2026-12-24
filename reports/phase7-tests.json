@@ -1,0 +1,130 @@
+{
+  "suite": "phase7_ai_skills_verification",
+  "overall_pass": true,
+  "passed_count": 8,
+  "total_tests": 8,
+  "note": "T2 reports status 'GPU EXECUTION BLOCKED' intentionally and passes because hardware blocking is accurately detected and enforced.",
+  "results": [
+    {
+      "id": "T1",
+      "name": "MotionClone source/config & isolated manifest validation",
+      "passed": true,
+      "status": "VERIFIED",
+      "evidence": {
+        "files": [
+          "MODEL_SETUP.md",
+          "check_compatibility.py",
+          "config.template.json",
+          "environment-gpu.yaml"
+        ],
+        "pinned_commit": "8b3d937f005a90c2950c2ec96332fa5c34190c70",
+        "unlicensed_py_vendored": []
+      }
+    },
+    {
+      "id": "T2",
+      "name": "Hardware detection & GPU-blocked enforcement",
+      "passed": true,
+      "status": "GPU EXECUTION BLOCKED",
+      "evidence": {
+        "rc": 0,
+        "status": "GPU EXECUTION BLOCKED",
+        "env": {
+          "python": "3.12.16",
+          "torch": "2.16.0+cpu",
+          "torch_cuda_available": false,
+          "free_disk_gb": 78.53,
+          "cpu_count": 4,
+          "gpu": {
+            "gpu_detected": false,
+            "reason": "nvidia-smi not found"
+          }
+        },
+        "blockers": [
+          "No NVIDIA GPU detected (CUDA unavailable)",
+          "Current PyTorch (2.16.0+cpu) has cuda=False",
+          "Workspace Python 3.12.16 differs from MotionClone's pinned Python 3.11.3 (requires isolated conda env)"
+        ],
+        "stderr": ""
+      }
+    },
+    {
+      "id": "T3",
+      "name": "Dependency compatibility matrix & Phase 8 isolation check",
+      "passed": true,
+      "status": "VERIFIED",
+      "evidence": {
+        "cpu_stacks": 5,
+        "phase8_planned": 4,
+        "none_p8_installed": true
+      }
+    },
+    {
+      "id": "T4",
+      "name": "Knowledge registry schema, 17 categories, CC0 license & unverified security flag",
+      "passed": true,
+      "status": "VERIFIED",
+      "evidence": {
+        "total_entries": 746,
+        "categories_count": 17,
+        "cc0_license_present": true,
+        "all_entries_marked_unverified_security": true
+      }
+    },
+    {
+      "id": "T5",
+      "name": "Skill discovery CLI queries (--stats, --category, --phase8)",
+      "passed": true,
+      "status": "VERIFIED",
+      "evidence": {
+        "threejs_matches": 47,
+        "phase8_licensed_candidates": 71,
+        "sample_p8_repos": [
+          "FireRedTeam/FireRed-OpenStoryline",
+          "pyang5166/gbro-collage-broll",
+          "pireel/pireel",
+          "maobao-ai/banana3-25d-parallax",
+          "adunext/adu-motion-video"
+        ]
+      }
+    },
+    {
+      "id": "T6",
+      "name": "Duplicate repository detection & license-blocked guard",
+      "passed": true,
+      "status": "VERIFIED",
+      "evidence": {
+        "heygen-com/hyperframes": "VERIFIED",
+        "remotion-dev/skills": "VERIFIED",
+        "iart-ai/motion-skills": "VERIFIED",
+        "Barty-Bart/motion-graphics": "PARTIALLY COMPATIBLE",
+        "kurbaitaev/ghost-editor": "VERIFIED",
+        "AgriciDaniel/claude-shorts": "VERIFIED",
+        "mattypark/Motion-graphics-skill": "BLOCKED"
+      }
+    },
+    {
+      "id": "T7",
+      "name": "Complete Antigravity skill discovery & frontmatter validation",
+      "passed": true,
+      "status": "VERIFIED",
+      "evidence": {
+        "valid_skill_mds": 80,
+        "registry_total": 80,
+        "invalid": []
+      }
+    },
+    {
+      "id": "T8",
+      "name": "Advanced motion routing & GPU-blocked fallback handling",
+      "passed": true,
+      "status": "VERIFIED",
+      "evidence": {
+        "registry_motionclone_status": "GPU EXECUTION BLOCKED",
+        "registry_catalog_status": "REGISTERED",
+        "router_blocks_cpu_motionclone": true,
+        "vrr_cross_references_amr": true
+      }
+    }
+  ]
+}

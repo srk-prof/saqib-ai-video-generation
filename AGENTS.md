@@ -90,10 +90,13 @@ Do not modify this contract without documenting the decision in `reports/`.
 
 ---
 
-## Active Skill & License Governance (Updated Phase 6)
+## Active Skill & License Governance (Updated Phase 7)
 
-- **Skill Registry:** [`engines/skills-registry.json`](engines/skills-registry.json) tracks all **77** validated `.agents/skills/` entries, upstream origins, licenses, avoided duplicates, and deferred/blocked items.
+- **Skill Registry:** [`engines/skills-registry.json`](engines/skills-registry.json) tracks all **80** validated `.agents/skills/` entries, upstream origins, licenses, avoided duplicates, and deferred/blocked items.
+- **Video Skills Discovery Catalog:** [`engines/video-skills-catalog.json`](engines/video-skills-catalog.json) indexes **746** repositories from `zhuyansen/awesome-claude-video-skills` (`fb9d085d`, CC0 1.0 list/text) across 17 categories via [`scripts/discover_video_skills.py`](scripts/discover_video_skills.py). Upstream `security_grade` metadata is **unverified** — always inspect source code and `LICENSE` independently before installing any repo.
+- **MotionClone GPU Isolation:** `LPengYang/MotionClone` (`8b3d937f`) has no `LICENSE` file and requires CUDA/Python `3.11.3`/PyTorch `2.0.1+cu118`. Prepared specs live in `engines/motionclone/` (`check_compatibility.py`, `environment-gpu.yaml`, `config.template.json`, `MODEL_SETUP.md`) and are registered as **`GPU EXECUTION BLOCKED`**. Never fake generative motion transfer with keyframe animation or install CUDA deps into the CPU workspace.
+- **Dependency Compatibility Matrix:** [`engines/dependency-compatibility.json`](engines/dependency-compatibility.json) tracks CPU-verified stacks (Phases 2–6), isolated GPU-blocked stacks (MotionClone), and planned Phase 8 segmentation/tracking dependencies (not yet installed).
 - **Spatial Talking Head Foundation:** Reusable parameterized 2.5D Remotion components live in `engines/remotion/src/components/spatial/` and genuine WebGL2 Three.js components live in `engines/remotion/src/components/three/` (typed occlusion hooks prepared for Phase 8 presenter segmentation/alpha masking).
 - **3D CPU Rendering:** Three.js `0.188.0` + `@react-three/fiber 9.8.2` + `@react-three/drei 10.7.9` + `@remotion/three 4.0.551` run deterministically via WebGL2 ANGLE/SwiftShader (`--gl=swangle --concurrency=1`). Never silently substitute flat CSS for a failed 3D render.
-- **Redistribution Policy:** Never copy files from repositories lacking an explicit open-source license or redistribution grant (e.g., `mattypark/Motion-graphics-skill` is recorded as `BLOCKED` and excluded).
+- **Redistribution Policy:** Never copy files from repositories lacking an explicit open-source license or redistribution grant (`mattypark/Motion-graphics-skill` is `BLOCKED`; `LPengYang/MotionClone` source files are not vendored).
 

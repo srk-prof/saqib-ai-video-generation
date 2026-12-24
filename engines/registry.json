@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
   "system": "SAQIB AI VIDEO GENERATION",
-  "phase": "6.0-threejs-3d-engine",
+  "phase": "7.0-advanced-ai-skills",
   "planned_external_repositories": 15,
-  "verified_external_repositories": 15,
-  "blocked_external_repositories": 1,
-  "note": "Phases 2-6 verified 15 external GitHub repositories (10 from Phases 2-5 + 5 Three.js repos/libraries in Phase 6). supplemental_repositories tracks remotion-dev/skills; mattypark/Motion-graphics-skill remains BLOCKED (missing license, zero files copied).",
+  "verified_external_repositories": 14,
+  "blocked_external_repositories": 2,
+  "note": "Updated Phase 7: added motionclone (INTEGRATION PREPARED — GPU EXECUTION BLOCKED) and awesome-claude-video-skills (REGISTERED, 746-entry CC0 catalog). No unlicensed source files vendored; no GPU deps installed into CPU workspace.",
   "engines": [
     {
       "id": "yt-dlp",
@@ -100,7 +100,11 @@
       "pinned_commit": "daff16f62155f4d21877700dcc69c5b0bfb5a48f",
       "license": "MIT",
       "paid_api_required": false,
-      "optional_api_keys_disabled": ["GEMINI_API_KEY", "ELEVENLABS_API_KEY", "ZERNIO (excluded)"],
+      "optional_api_keys_disabled": [
+        "GEMINI_API_KEY",
+        "ELEVENLABS_API_KEY",
+        "ZERNIO (excluded)"
+      ],
       "compute_tier": "cpu-ok",
       "phase": 4,
       "skill_path": ".agents/skills/ghost-intelligent-editor",
@@ -128,12 +132,16 @@
       "pinned_commit": "eaa73411fc299ef205c89ada88f0d74f018378d1",
       "license": "MIT",
       "paid_api_required": false,
-      "optional_api_keys_disabled": ["ELEVENLABS_API_KEY (talking-head-b-roll/scripts/transcribe.mjs)"],
+      "optional_api_keys_disabled": [
+        "ELEVENLABS_API_KEY (talking-head-b-roll/scripts/transcribe.mjs)"
+      ],
       "compute_tier": "cpu-ok",
       "phase": 5,
       "skills_discovered": 10,
       "skills_integrated": 9,
-      "duplicates_avoided": ["remotion-video"],
+      "duplicates_avoided": [
+        "remotion-video"
+      ],
       "status": "VERIFIED"
     },
     {
@@ -147,7 +155,9 @@
       "phase": 5,
       "skills_discovered": 6,
       "skills_integrated": 5,
-      "skills_deferred": ["object-separation (SAM 2 segmentation model deferred to later phase)"],
+      "skills_deferred": [
+        "object-separation (SAM 2 segmentation model deferred to later phase)"
+      ],
       "bundled_cc0_sfx_count": 109,
       "sfx_mixer_cli": "scripts/sync_sfx_cues.py",
       "status": "PARTIALLY COMPATIBLE"
@@ -159,7 +169,13 @@
       "pinned_commit": "5db5896235cb2894dab70a94e89d004dfc28d444",
       "license": "NONE (no LICENSE file or redistribution grant found)",
       "paid_api_required": false,
-      "optional_api_keys_noted": ["ELEVENLABS_API_KEY", "PIXABAY_API_KEY", "FREESOUND_API_KEY", "PEXELS_API_KEY", "FIRECRAWL_API_KEY"],
+      "optional_api_keys_noted": [
+        "ELEVENLABS_API_KEY",
+        "PIXABAY_API_KEY",
+        "FREESOUND_API_KEY",
+        "PEXELS_API_KEY",
+        "FIRECRAWL_API_KEY"
+      ],
       "compute_tier": "cpu-ok",
       "phase": 5,
       "files_copied": false,
@@ -176,7 +192,10 @@
       "phase": 6,
       "skills_discovered": 18,
       "skills_integrated": 16,
-      "skills_deferred": ["threejs-webxr", "threejs-physics"],
+      "skills_deferred": [
+        "threejs-webxr",
+        "threejs-physics"
+      ],
       "status": "VERIFIED"
     },
     {
@@ -190,7 +209,12 @@
       "phase": 6,
       "skills_discovered": 24,
       "skills_integrated": 9,
-      "skills_deferred": ["threejs-impl-xr", "threejs-impl-webgpu", "threejs-impl-physics", "threejs-impl-ifc-viewer"],
+      "skills_deferred": [
+        "threejs-impl-xr",
+        "threejs-impl-webgpu",
+        "threejs-impl-physics",
+        "threejs-impl-ifc-viewer"
+      ],
       "duplicates_avoided": 11,
       "status": "VERIFIED"
     },
@@ -229,6 +253,35 @@
       "phase": 6,
       "r3f_compat": "9.8.2",
       "status": "VERIFIED"
+    },
+    {
+      "id": "motionclone",
+      "repository": "https://github.com/LPengYang/MotionClone",
+      "version_or_tag": "main-untagged",
+      "pinned_commit": "8b3d937f005a90c2950c2ec96332fa5c34190c70",
+      "license": "NO_LICENSE_FILE (source not vendored)",
+      "paid_api_required": false,
+      "compute_tier": "gpu-required",
+      "phase": 7,
+      "skill_path": ".agents/skills/motionclone-generation-director",
+      "cli_adapter": "engines/motionclone/check_compatibility.py",
+      "integration_state": "INTEGRATION PREPARED — GPU EXECUTION BLOCKED",
+      "status": "GPU EXECUTION BLOCKED"
+    },
+    {
+      "id": "awesome-claude-video-skills",
+      "repository": "https://github.com/zhuyansen/awesome-claude-video-skills",
+      "version_or_tag": "data-2026-12-24",
+      "pinned_commit": "fb9d085d33ef2e03629d3073eb99ea75df8d30f9",
+      "license": "CC0-1.0 (list/selection/text only; per-repo licenses vary)",
+      "paid_api_required": false,
+      "compute_tier": "cpu-ok",
+      "phase": 7,
+      "skill_path": ".agents/skills/video-skills-discovery",
+      "cli_adapter": "scripts/discover_video_skills.py",
+      "catalog_path": "engines/video-skills-catalog.json",
+      "catalog_entries": 746,
+      "status": "REGISTERED"
     }
   ],
   "supplemental_repositories": [
@@ -240,10 +293,42 @@
       "license": "Mirrors remotion-dev/remotion (Remotion License)",
       "note": "No standalone LICENSE file in skills repo root; matches Phase 3 remotion-dev/remotion/packages/skills.",
       "skills_discovered": 14,
-      "already_installed_phase3": ["remotion-best-practices", "remotion-captions", "remotion-create", "remotion-render"],
-      "newly_installed_phase5": ["remotion-markup", "remotion-elements", "remotion-multimedia"],
-      "skipped_irrelevant_or_redundant": ["remotion-docs", "remotion-interactivity", "remotion-license", "remotion-maps", "remotion-saas", "remotion-studio", "remotion-upgrade"],
+      "already_installed_phase3": [
+        "remotion-best-practices",
+        "remotion-captions",
+        "remotion-create",
+        "remotion-render"
+      ],
+      "newly_installed_phase5": [
+        "remotion-markup",
+        "remotion-elements",
+        "remotion-multimedia"
+      ],
+      "skipped_irrelevant_or_redundant": [
+        "remotion-docs",
+        "remotion-interactivity",
+        "remotion-license",
+        "remotion-maps",
+        "remotion-saas",
+        "remotion-studio",
+        "remotion-upgrade"
+      ],
       "status": "VERIFIED"
     }
-  ]
+  ],
+  "total_tracked_entries": 18,
+  "status_summary": {
+    "VERIFIED": 14,
+    "PARTIALLY COMPATIBLE": 1,
+    "BLOCKED": 1,
+    "GPU EXECUTION BLOCKED": 1,
+    "REGISTERED": 1
+  },
+  "original_15_planned_summary": {
+    "planned": 15,
+    "verified_phase2_to_6": 14,
+    "partially_compatible": 1,
+    "blocked_replaced_or_excluded": 1,
+    "note": "barty-motion-graphics is PARTIALLY COMPATIBLE (object-separation deferred to Phase 8); mattypark-motion-graphics-skill is BLOCKED (missing LICENSE)."
+  }
 }

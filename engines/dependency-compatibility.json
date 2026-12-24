@@ -1,0 +1,134 @@
+{
+  "schema_version": "1.0",
+  "phase": "7.0-advanced-ai-skills",
+  "host_profile": {
+    "os": "Ubuntu 24.04.5 LTS (x86_64)",
+    "cpu_vcpus": 4,
+    "ram_gib": 15,
+    "free_disk_gib_approx": 80,
+    "gpu_available": false,
+    "cuda_available": false,
+    "python_workspace": "3.12.16",
+    "node_workspace": "v22.23.5",
+    "ffmpeg": "6.1.1-3ubuntu5",
+    "webgl2_backend": "ANGLE / SwiftShader (software)"
+  },
+  "cpu_verified_stacks": [
+    {
+      "name": "Core Editing (yt-dlp, Whisper, FFmpeg Skill, Claude FFmpeg Skill)",
+      "phase": 2,
+      "compute_tier": "cpu-ok",
+      "status": "VERIFIED",
+      "key_versions": {
+        "yt-dlp": "2026.12.12",
+        "openai-whisper": "20250625",
+        "torch": "2.16.0+cpu",
+        "ffmpeg": "6.1.1-3ubuntu5",
+        "ffmpeg-skill": "4.40.44"
+      },
+      "notes": "Ubuntu ffmpeg 6.1.1 is older than upstream ffmpeg-skill 8.0.3 advisory (CVE-2026-8461 MagicYUV decoder)."
+    },
+    {
+      "name": "Programmatic Video Rendering (Remotion, HyperFrames)",
+      "phase": 3,
+      "compute_tier": "cpu-ok",
+      "status": "VERIFIED",
+      "key_versions": {
+        "remotion": "4.0.551",
+        "hyperframes": "0.10.69",
+        "chrome": "158.0.8127.36"
+      }
+    },
+    {
+      "name": "Intelligent Editing (Ghost Editor, Claude Shorts, faster-whisper INT8)",
+      "phase": 4,
+      "compute_tier": "cpu-ok",
+      "status": "VERIFIED",
+      "key_versions": {
+        "ghost-editor": "0.5.0",
+        "claude-shorts": "1.0.0",
+        "faster-whisper": "1.2.1",
+        "ctranslate2": "4.9.4",
+        "av": "15.1.0 (pinned >=12,<16)"
+      },
+      "notes": "External paid APIs (GEMINI_API_KEY, ELEVENLABS_API_KEY) disabled by default."
+    },
+    {
+      "name": "Motion Graphics & Spatial 2.5D Foundation",
+      "phase": 5,
+      "compute_tier": "cpu-ok",
+      "status": "VERIFIED",
+      "key_versions": {
+        "gsap": "3.15.1",
+        "lottie-web": "5.13.0",
+        "@remotion/shapes": "4.0.551",
+        "@remotion/lottie": "4.0.551"
+      },
+      "notes": "Barty-Bart object-separation (SAM 2) deferred to Phase 8; mattypark/Motion-graphics-skill BLOCKED (missing LICENSE)."
+    },
+    {
+      "name": "Three.js & R3F 3D Engine (Software WebGL2)",
+      "phase": 6,
+      "compute_tier": "cpu-ok-software-webgl",
+      "status": "VERIFIED",
+      "key_versions": {
+        "three": "0.188.0",
+        "@react-three/fiber": "9.8.2",
+        "@react-three/drei": "10.7.9",
+        "@remotion/three": "4.0.551"
+      },
+      "notes": "Requires --gl=swangle --concurrency=1 on CPU-only Linux VM. WebGPU and WebXR unavailable without GPU."
+    }
+  ],
+  "isolated_gpu_blocked_stacks": [
+    {
+      "name": "MotionClone (LPengYang/MotionClone)",
+      "phase": 7,
+      "status": "GPU EXECUTION BLOCKED",
+      "integration_state": "INTEGRATION PREPARED — GPU EXECUTION BLOCKED",
+      "isolated_env_spec": "engines/motionclone/environment-gpu.yaml",
+      "config_template": "engines/motionclone/config.template.json",
+      "required_stack": {
+        "python": "3.11.3 (conflicts with workspace 3.12.16)",
+        "pytorch": "2.0.1 + pytorch-cuda=11.8 (conflicts with workspace 2.16.0+cpu)",
+        "diffusers": "0.16.0",
+        "transformers": "4.28.1",
+        "xformers": "0.0.20",
+        "gpu_vram_recommended_gb": 16,
+        "min_free_disk_gb": 30
+      },
+      "license_blocker": "No LICENSE file in upstream LPengYang/MotionClone; source files are NOT vendored.",
+      "installed_in_workspace": false
+    }
+  ],
+  "phase8_planned_dependencies_not_installed": [
+    {
+      "capability": "Human background removal / full-body presenter segmentation",
+      "candidates": ["RobustVideoMatting (RVM)", "MediaPipe Selfie Segmentation", "rembg (IS-Net/U2-Net)", "SAM 2 / MatAnyone (GPU-recommended)"],
+      "cpu_feasibility": "MediaPipe / lightweight RVM / ONNX CPU feasible for low-res prototyping; SAM 2 / MatAnyone require GPU for practical speed",
+      "installed": false,
+      "target_phase": 8
+    },
+    {
+      "capability": "Face & body tracking",
+      "candidates": ["MediaPipe Tasks Vision (Face/Pose Landmarker)", "OpenCV Haar/DNN (already have opencv-python-headless 5.1.0)"],
+      "cpu_feasibility": "cpu-ok",
+      "installed": false,
+      "target_phase": 8
+    },
+    {
+      "capability": "Alpha-mask compositing & temporal mask consistency",
+      "candidates": ["FFmpeg alphamerge/overlay", "OpenCV temporal smoothing/optical flow", "Remotion PresenterSlot3D occlusion hooks (already scaffolded in Phase 6)"],
+      "cpu_feasibility": "cpu-ok",
+      "installed": false,
+      "target_phase": 8
+    },
+    {
+      "capability": "Foreground/background occlusion & automated spatial scene planning",
+      "candidates": ["Phase 5/6 spatial 2.5D & 3D components + Whisper word timestamps + deterministic rule-based scene planner"],
+      "cpu_feasibility": "cpu-ok (planner + compositing); ML depth/matting depends on chosen model",
+      "installed": false,
+      "target_phase": 8
+    }
+  ]
+}

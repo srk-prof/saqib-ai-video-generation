@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "phase": "6.0-threejs-3d-engine",
-  "total_active_skills": 77,
+  "phase": "7.0-advanced-ai-skills",
+  "total_active_skills": 80,
   "invalid_frontmatters": 0,
   "groups": {
     "phase2_core_editing": [
@@ -100,6 +100,11 @@
       "remotion-three-renderer",
       "cpu-3d-optimization",
       "3d-visual-quality-control"
+    ],
+    "phase7_custom_antigravity_skills": [
+      "motionclone-generation-director",
+      "video-skills-discovery",
+      "advanced-motion-router"
     ]
   },
   "duplicates_avoided": [
@@ -137,6 +142,11 @@
       "name": "Impertio: threejs-impl-ifc-viewer",
       "status": "PARTIALLY COMPATIBLE",
       "reason": "BIM/IFC CAD viewer (web-ifc) outside video scope and not installed"
+    },
+    {
+      "name": "LPengYang/MotionClone",
+      "status": "GPU EXECUTION BLOCKED",
+      "reason": "Requires NVIDIA CUDA GPU + isolated Python 3.11.3 / PyTorch 2.0.1+cu118 + ~10-12GB weights; upstream repo also has no LICENSE file."
     }
   ]
 }

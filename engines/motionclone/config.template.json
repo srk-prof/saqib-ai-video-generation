@@ -1,0 +1,64 @@
+{
+  "engine_id": "motionclone",
+  "repository": "https://github.com/LPengYang/MotionClone",
+  "pinned_commit": "8b3d937f005a90c2950c2ec96332fa5c34190c70",
+  "commit_date": "2025-06-17T13:19:09Z",
+  "license": "NONE FOUND (no LICENSE file in upstream repository — do not vendor source files)",
+  "status": "GPU EXECUTION BLOCKED",
+  "integration_state": "INTEGRATION PREPARED — GPU EXECUTION BLOCKED",
+  "paid_api_required": false,
+  "capabilities": [
+    "reference-based motion generation",
+    "camera motion transfer (t2v_camera.yaml)",
+    "object motion transfer (t2v_object.yaml)",
+    "local and global motion control (sparse temporal attention)",
+    "text-to-video motion guidance (t2v_video_sample.py)",
+    "image-to-video motion guidance (i2v_rgb.yaml)",
+    "sketch-to-video motion guidance (i2v_sketch.yaml)"
+  ],
+  "requirements": {
+    "python": "3.11.3 (isolated conda env — incompatible with workspace Python 3.12.16)",
+    "pytorch": "2.0.1+cu118",
+    "cuda": "11.8+",
+    "xformers": "0.0.20",
+    "diffusers": "0.16.0",
+    "transformers": "4.28.1",
+    "recommended_vram_gb": 16,
+    "min_free_disk_gb": 25,
+    "weights_downloaded_in_phase7": false
+  },
+  "required_models": [
+    {
+      "name": "Stable Diffusion v1.5",
+      "target_dir": "models/StableDiffusion/",
+      "source": "https://huggingface.co/runwayml/stable-diffusion-v1-5",
+      "approx_size_gb": 4.3
+    },
+    {
+      "name": "RealisticVision V5.1 (optional community checkpoint)",
+      "target_dir": "models/DreamBooth_LoRA/",
+      "source": "https://civitai.com/models/4201?modelVersionId=130072",
+      "approx_size_gb": 2.1
+    },
+    {
+      "name": "AnimateDiff v3 Adapter & Motion Module",
+      "target_dir": "models/Motion_Module/",
+      "files": ["v3_sd15_adapter.ckpt", "v3_sd15_mm.ckpt"],
+      "source": "https://huggingface.co/guoyww/animatediff",
+      "approx_size_gb": 1.8
+    },
+    {
+      "name": "AnimateDiff v3 SparseCtrl (I2V / Sketch)",
+      "target_dir": "models/SparseCtrl/",
+      "files": ["v3_sd15_sparsectrl_rgb.ckpt", "v3_sd15_sparsectrl_scribble.ckpt"],
+      "source": "https://huggingface.co/guoyww/animatediff",
+      "approx_size_gb": 2.0
+    }
+  ],
+  "entrypoints": {
+    "t2v_camera": "python t2v_video_sample.py --inference_config configs/t2v_camera.yaml --examples configs/t2v_camera.jsonl",
+    "t2v_object": "python t2v_video_sample.py --inference_config configs/t2v_object.yaml --examples configs/t2v_object.jsonl",
+    "i2v_rgb": "python i2v_video_sample.py --inference_config configs/i2v_rgb.yaml --examples configs/i2v_rgb.jsonl",
+    "i2v_sketch": "python i2v_video_sample.py --inference_config configs/i2v_sketch.yaml --examples configs/i2v_sketch.jsonl"
+  }
+}

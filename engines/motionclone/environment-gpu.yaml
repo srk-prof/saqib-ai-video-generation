@@ -1,0 +1,29 @@
+# Isolated GPU Conda Environment Specification for LPengYang/MotionClone
+# DO NOT install into SAQIB's default CPU-only Python 3.12 environment!
+# Verified against upstream commit: 8b3d937f005a90c2950c2ec96332fa5c34190c70
+# Requires: NVIDIA GPU (CUDA 11.8+, >=16-24 GB VRAM recommended), Linux x86_64, ~25+ GB free disk for weights.
+name: motionclone-gpu
+channels:
+  - pytorch
+  - nvidia
+dependencies:
+  - python=3.11.3
+  - pytorch=2.0.1
+  - torchvision=0.15.2
+  - pytorch-cuda=11.8
+  - pip
+  - pip:
+    - accelerate
+    - diffusers==0.16.0
+    - transformers==4.28.1
+    - xformers==0.0.20
+    - imageio[ffmpeg]
+    - decord==0.6.0
+    - gdown
+    - einops
+    - omegaconf
+    - safetensors
+    - gradio
+    - wandb
+    - triton
+    - opencv-python
