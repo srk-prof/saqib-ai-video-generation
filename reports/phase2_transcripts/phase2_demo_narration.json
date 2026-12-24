@@ -1,0 +1,179 @@
+{
+  "source": "/tmp/saqib_p2_demo_ionhybjm/phase2_demo_narration.wav",
+  "model": "base",
+  "device": "cpu",
+  "whisper_version": "20250625",
+  "language": "en",
+  "task": "transcribe",
+  "word_timestamps": true,
+  "text": "Welcome to Saqib AI Video Generation, Phase 2 Corr engine, we integrated yt-dlp, Whisper Captions, and FFmpeg, optical real, motion graphics, and Phase 3.",
+  "segment_count": 2,
+  "segments": [
+    {
+      "id": 0,
+      "start": 0.0,
+      "end": 7.94,
+      "text": "Welcome to Saqib AI Video Generation, Phase 2 Corr engine, we integrated yt-dlp, Whisper",
+      "words": [
+        {
+          "word": "Welcome",
+          "start": 0.0,
+          "end": 0.78,
+          "probability": 0.9047
+        },
+        {
+          "word": "to",
+          "start": 0.78,
+          "end": 1.14,
+          "probability": 0.9858
+        },
+        {
+          "word": "Saqib",
+          "start": 1.14,
+          "end": 1.62,
+          "probability": 0.4236
+        },
+        {
+          "word": "AI",
+          "start": 1.62,
+          "end": 1.88,
+          "probability": 0.2748
+        },
+        {
+          "word": "Video",
+          "start": 1.88,
+          "end": 2.24,
+          "probability": 0.3401
+        },
+        {
+          "word": "Generation,",
+          "start": 2.24,
+          "end": 2.98,
+          "probability": 0.8239
+        },
+        {
+          "word": "Phase",
+          "start": 3.4,
+          "end": 3.7,
+          "probability": 0.5146
+        },
+        {
+          "word": "2",
+          "start": 3.7,
+          "end": 3.98,
+          "probability": 0.7759
+        },
+        {
+          "word": "Corr",
+          "start": 3.98,
+          "end": 4.38,
+          "probability": 0.2147
+        },
+        {
+          "word": "engine,",
+          "start": 4.38,
+          "end": 4.74,
+          "probability": 0.3432
+        },
+        {
+          "word": "we",
+          "start": 5.18,
+          "end": 5.26,
+          "probability": 0.6529
+        },
+        {
+          "word": "integrated",
+          "start": 5.26,
+          "end": 5.72,
+          "probability": 0.8621
+        },
+        {
+          "word": "yt",
+          "start": 5.72,
+          "end": 6.46,
+          "probability": 0.3362
+        },
+        {
+          "word": "-dlp,",
+          "start": 6.46,
+          "end": 7.22,
+          "probability": 0.4252
+        },
+        {
+          "word": "Whisper",
+          "start": 7.58,
+          "end": 7.94,
+          "probability": 0.5413
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "start": 7.94,
+      "end": 14.3,
+      "text": "Captions, and FFmpeg, optical real, motion graphics, and Phase 3.",
+      "words": [
+        {
+          "word": "Captions,",
+          "start": 7.94,
+          "end": 8.66,
+          "probability": 0.4851
+        },
+        {
+          "word": "and",
+          "start": 9.0,
+          "end": 9.18,
+          "probability": 0.5417
+        },
+        {
+          "word": "FFmpeg,",
+          "start": 9.18,
+          "end": 10.42,
+          "probability": 0.2511
+        },
+        {
+          "word": "optical",
+          "start": 10.66,
+          "end": 10.76,
+          "probability": 0.006
+        },
+        {
+          "word": "real,",
+          "start": 10.76,
+          "end": 11.54,
+          "probability": 0.2128
+        },
+        {
+          "word": "motion",
+          "start": 11.92,
+          "end": 12.32,
+          "probability": 0.9836
+        },
+        {
+          "word": "graphics,",
+          "start": 12.32,
+          "end": 12.94,
+          "probability": 0.9936
+        },
+        {
+          "word": "and",
+          "start": 13.32,
+          "end": 13.6,
+          "probability": 0.9768
+        },
+        {
+          "word": "Phase",
+          "start": 13.6,
+          "end": 13.92,
+          "probability": 0.2757
+        },
+        {
+          "word": "3.",
+          "start": 13.92,
+          "end": 14.3,
+          "probability": 0.6847
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "source": "/tmp/saqib_p2_tests_4ipugq86/test02_hi_speech.wav",
+  "model": "base",
+  "device": "cpu",
+  "whisper_version": "20250625",
+  "language": "hi",
+  "task": "transcribe",
+  "word_timestamps": true,
+  "text": "rays into the sun sh entered me in the esté dougthou associated with KaIfah",
+  "segment_count": 1,
+  "segments": [
+    {
+      "id": 0,
+      "start": 0.0,
+      "end": 4.14,
+      "text": "rays into the sun sh entered me in the esté dougthou associated with KaIfah",
+      "words": [
+        {
+          "word": "rays",
+          "start": 0.0,
+          "end": 0.18,
+          "probability": 0.0
+        },
+        {
+          "word": "into",
+          "start": 0.18,
+          "end": 0.18,
+          "probability": 0.0002
+        },
+        {
+          "word": "the",
+          "start": 0.18,
+          "end": 0.18,
+          "probability": 0.5218
+        },
+        {
+          "word": "sun",
+          "start": 0.18,
+          "end": 0.4,
+          "probability": 0.0416
+        },
+        {
+          "word": "sh",
+          "start": 0.4,
+          "end": 0.48,
+          "probability": 0.0007
+        },
+        {
+          "word": "entered",
+          "start": 0.48,
+          "end": 0.48,
+          "probability": 0.0
+        },
+        {
+          "word": "me",
+          "start": 0.48,
+          "end": 0.48,
+          "probability": 0.0243
+        },
+        {
+          "word": "in",
+          "start": 0.48,
+          "end": 0.48,
+          "probability": 0.1725
+        },
+        {
+          "word": "the",
+          "start": 0.48,
+          "end": 0.48,
+          "probability": 0.3431
+        },
+        {
+          "word": "esté",
+          "start": 0.48,
+          "end": 0.48,
+          "probability": 0.0
+        },
+        {
+          "word": "dougthou",
+          "start": 0.48,
+          "end": 1.18,
+          "probability": 0.0352
+        },
+        {
+          "word": "associated",
+          "start": 1.18,
+          "end": 1.54,
+          "probability": 0.0
+        },
+        {
+          "word": "with",
+          "start": 1.54,
+          "end": 1.54,
+          "probability": 0.6353
+        },
+        {
+          "word": "KaIfah",
+          "start": 1.54,
+          "end": 4.14,
+          "probability": 0.0016
+        }
+      ]
+    }
+  ]
+}

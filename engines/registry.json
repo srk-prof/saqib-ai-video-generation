@@ -1,9 +1,69 @@
 {
   "schema_version": "1.0",
   "system": "SAQIB AI VIDEO GENERATION",
-  "phase": "1.0-foundation",
+  "phase": "2.0-core-video-editing-engine",
   "planned_external_repositories": 15,
-  "installed_external_repositories": 0,
-  "note": "No external GitHub repositories are installed during Phase 1 Foundation Initialization. Each future repo will be registered here with pinned ref, license, compute tier, adapter path, and smoke test status.",
-  "engines": []
+  "installed_external_repositories": 4,
+  "remaining_external_repositories": 11,
+  "engines": [
+    {
+      "id": "yt-dlp",
+      "repository": "https://github.com/yt-dlp/yt-dlp",
+      "version_or_tag": "2026.12.12",
+      "pinned_commit": "525b8ebc637f3b8c85172755d6a606bd741b4080",
+      "license": "Unlicense",
+      "paid_api_required": false,
+      "compute_tier": "cpu-ok",
+      "role": "Authorized reference video acquisition, metadata extraction, and audio stem extraction",
+      "skill_path": ".agents/skills/media-acquisition",
+      "cli_adapter": "scripts/acquire_media.py",
+      "smoke_test": "TEST 01 PASS (real public CC metadata extracted via yt-dlp 2026.12.12)",
+      "status": "installed-verified"
+    },
+    {
+      "id": "openai-whisper",
+      "repository": "https://github.com/openai/whisper",
+      "version_or_tag": "20250625",
+      "pinned_commit": "86098128c0b4f24f0e2aa2994de830614b474227",
+      "license": "MIT",
+      "paid_api_required": false,
+      "compute_tier": "cpu-ok",
+      "role": "Local multilingual speech transcription (English, Hindi, Hinglish) with SRT/VTT/JSON and word timestamps",
+      "skill_path": ".agents/skills/multilingual-transcription",
+      "cli_adapter": "scripts/transcribe_audio.py",
+      "model_default": "base (CPU; weights cached outside Git in ~/.cache/whisper/)",
+      "smoke_test": "TEST 02 PASS (CPU torch 2.16.0+cpu, SRT/VTT/JSON + word timestamps verified)",
+      "status": "installed-verified"
+    },
+    {
+      "id": "ffmpeg-skill",
+      "repository": "https://github.com/kajisho5/ffmpeg-skill",
+      "version_or_tag": "v4.40.43",
+      "package_json_version": "4.40.44",
+      "pinned_commit": "1613a319640d3c7795ead88772e50317bb980723",
+      "license": "MIT",
+      "paid_api_required": false,
+      "compute_tier": "cpu-ok",
+      "role": "Primary executable FFmpeg editing engine (42 contract tools, probe-first/verify-last workflow)",
+      "skill_path": ".agents/skills/ffmpeg-skill",
+      "cli_adapter": ".agents/skills/ffmpeg-skill/scripts/",
+      "doctor_summary": "95 capabilities available, 0 required missing, 1 optional missing (external:parakeet)",
+      "smoke_test": "TEST 03/04/05/06/07 PASS (cut.py, join.py, caption.py, loudness.py, color.py, check.py, look.py)",
+      "status": "installed-verified"
+    },
+    {
+      "id": "claude-ffmpeg-skill",
+      "repository": "https://github.com/ychoi-kr/claude-ffmpeg-skill",
+      "version_or_tag": "v0.2",
+      "pinned_commit": "b88cb5ce08337ab55c66c67674100b8de29cf232",
+      "license": "MIT",
+      "paid_api_required": false,
+      "compute_tier": "cpu-ok",
+      "role": "Complementary FFmpeg recipe library and workflow reference adapted for Antigravity",
+      "skill_path": ".agents/skills/ffmpeg-usage",
+      "cli_adapter": null,
+      "smoke_test": "Skill adapted cleanly; role split documented without duplicating primary ffmpeg-skill engine",
+      "status": "installed-verified"
+    }
+  ]
 }

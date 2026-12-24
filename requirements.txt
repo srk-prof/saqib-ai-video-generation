@@ -1,3 +1,5 @@
 numpy>=2.0.0
 pillow>=11.0.0
 scipy>=1.14.0
+yt-dlp==2026.12.12
+openai-whisper @ git+https://github.com/openai/whisper.git@86098128c0b4f24f0e2aa2994de830614b474227

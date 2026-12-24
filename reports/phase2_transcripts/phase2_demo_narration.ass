@@ -1,0 +1,22 @@
+[Script Info]
+Title: SAQIB Phase 2 Whisper Captions
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: ReelCap,Inter,44,&H00FCFAF8,&H00F8BD38,&H00080D1A,&HB8080D1A,-1,0,0,0,100,100,1,0,3,16,0,2,88,88,210,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.34,ReelCap,,0,0,0,,Welcome to Saqib AI Video
+Dialogue: 0,0:00:02.24,0:00:03.08,ReelCap,,0,0,0,,Generation,
+Dialogue: 0,0:00:03.40,0:00:04.84,ReelCap,,0,0,0,,Phase 2 Corr engine,
+Dialogue: 0,0:00:05.18,0:00:07.32,ReelCap,,0,0,0,,we integrated yt -dlp,
+Dialogue: 0,0:00:07.58,0:00:08.76,ReelCap,,0,0,0,,Whisper Captions,
+Dialogue: 0,0:00:09.00,0:00:10.52,ReelCap,,0,0,0,,and FFmpeg,
+Dialogue: 0,0:00:10.66,0:00:11.64,ReelCap,,0,0,0,,optical real,
+Dialogue: 0,0:00:11.92,0:00:13.04,ReelCap,,0,0,0,,motion graphics,
+Dialogue: 0,0:00:13.32,0:00:14.40,ReelCap,,0,0,0,,and Phase 3.

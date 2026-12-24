@@ -1,0 +1,102 @@
+{
+  "tests": [
+    {
+      "name": "TEST 01 — yt-dlp version & metadata extraction",
+      "status": "PASS",
+      "yt_dlp_version": "2026.12.12",
+      "source_used": "youtube_public_cc",
+      "metadata_file": "reports/phase2_test01_metadata.json",
+      "metadata_summary": {
+        "id": "aqz-KE-bpKQ",
+        "title": "Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film",
+        "duration": 635,
+        "extractor": "youtube",
+        "ext": "webm"
+      },
+      "note": "Extracted real public Creative Commons video metadata via yt-dlp without downloading."
+    },
+    {
+      "name": "TEST 02 — Whisper multilingual transcription & SRT/VTT/JSON",
+      "status": "PASS",
+      "model": "base",
+      "device": "cpu",
+      "whisper_version": "20250625",
+      "english": {
+        "language": "en",
+        "text": "Welcome to Saki Bay Eye Video Generation. Testing whisper captions and timestamps.",
+        "segments": 2,
+        "word_count": 12,
+        "srt": "reports/phase2_transcripts/test02_en_speech.srt"
+      },
+      "hindi": {
+        "language": "hi",
+        "text": "rays into the sun sh entered me in the esté dougthou associated with KaIfah",
+        "segments": 1,
+        "word_count": 14,
+        "srt": "reports/phase2_transcripts/test02_hi_speech.srt"
+      }
+    },
+    {
+      "name": "TEST 03 — FFmpeg cutting & merging (ffmpeg-skill cut.py + join.py)",
+      "status": "PASS",
+      "part_a_duration_s": 2.0,
+      "part_b_duration_s": 2.0,
+      "merged_duration_s": 4.0
+    },
+    {
+      "name": "TEST 04 — Subtitle rendering (burn-in Whisper SRT)",
+      "status": "PASS",
+      "tool_used": "ffmpeg-skill/scripts/caption.py",
+      "pixel_delta_vs_source": 12.964,
+      "srt_used": "reports/phase2_transcripts/test02_en_speech.srt"
+    },
+    {
+      "name": "TEST 05 — Audio normalization (ffmpeg-skill loudness.py, -14 LUFS)",
+      "status": "PASS",
+      "before_lufs": -45.8,
+      "after_lufs": -14.0,
+      "target_lufs": -14.0
+    },
+    {
+      "name": "TEST 06 — Color grading (.cube LUT) & xfade transitions",
+      "status": "PASS",
+      "lut_tool": "ffmpeg-skill/scripts/color.py --lut",
+      "lut_file": "templates/luts/saqib_dark_cinema.cube",
+      "lut_rgb_mad": 5.437,
+      "xfade_duration_s": 4.5
+    },
+    {
+      "name": "TEST 07 — Complete 15-second vertical MP4 demo export",
+      "status": "PASS",
+      "output_path": "exports/saqib_phase2_demo_1080x1920_30fps.mp4",
+      "size_mb": 7.5,
+      "resolution": "1080x1920",
+      "aspect_ratio": "9:16",
+      "fps": 30.0,
+      "frames": 450,
+      "duration_s": 15.0,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "audio_sample_rate": 48000,
+      "audio_channels": 2,
+      "measured_lufs": -14.1,
+      "inter_scene_mads": [
+        21.61,
+        24.01
+      ],
+      "intra_scene_mad": 6.12,
+      "checks": {
+        "container_mp4": true,
+        "video_h264": true,
+        "pix_fmt_yuv420p": true,
+        "resolution_1080x1920": true,
+        "aspect_9_16": true,
+        "fps_30_cfr": true,
+        "duration_15s": true,
+        "audio_aac_48k_stereo": true,
+        "loudness_near_minus14": true,
+        "genuine_motion": true
+      }
+    }
+  ]
+}

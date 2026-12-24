@@ -1,0 +1,101 @@
+{
+  "source": "/tmp/saqib_p2_tests_4ipugq86/test02_en_speech.wav",
+  "model": "base",
+  "device": "cpu",
+  "whisper_version": "20250625",
+  "language": "en",
+  "task": "transcribe",
+  "word_timestamps": true,
+  "text": "Welcome to Saki Bay Eye Video Generation. Testing whisper captions and timestamps.",
+  "segment_count": 2,
+  "segments": [
+    {
+      "id": 0,
+      "start": 0.0,
+      "end": 2.54,
+      "text": "Welcome to Saki Bay Eye Video Generation.",
+      "words": [
+        {
+          "word": "Welcome",
+          "start": 0.0,
+          "end": 0.4,
+          "probability": 0.7325
+        },
+        {
+          "word": "to",
+          "start": 0.4,
+          "end": 0.68,
+          "probability": 0.9913
+        },
+        {
+          "word": "Saki",
+          "start": 0.68,
+          "end": 1.04,
+          "probability": 0.3352
+        },
+        {
+          "word": "Bay",
+          "start": 1.04,
+          "end": 1.22,
+          "probability": 0.3295
+        },
+        {
+          "word": "Eye",
+          "start": 1.22,
+          "end": 1.46,
+          "probability": 0.3272
+        },
+        {
+          "word": "Video",
+          "start": 1.46,
+          "end": 1.8,
+          "probability": 0.2626
+        },
+        {
+          "word": "Generation.",
+          "start": 1.8,
+          "end": 2.54,
+          "probability": 0.8553
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "start": 3.06,
+      "end": 5.98,
+      "text": "Testing whisper captions and timestamps.",
+      "words": [
+        {
+          "word": "Testing",
+          "start": 3.06,
+          "end": 3.54,
+          "probability": 0.9472
+        },
+        {
+          "word": "whisper",
+          "start": 3.54,
+          "end": 3.98,
+          "probability": 0.2494
+        },
+        {
+          "word": "captions",
+          "start": 3.98,
+          "end": 4.58,
+          "probability": 0.925
+        },
+        {
+          "word": "and",
+          "start": 4.58,
+          "end": 5.2,
+          "probability": 0.8094
+        },
+        {
+          "word": "timestamps.",
+          "start": 5.2,
+          "end": 5.98,
+          "probability": 0.8069
+        }
+      ]
+    }
+  ]
+}

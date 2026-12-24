@@ -27,3 +27,16 @@ Thumbs.db
 *.temp
 exports/*_preview_*.png
 reports/frames/
+reports/phase2_frames/
+
+# Large model weights & downloaded third-party reference media
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.gguf
+assets/reference-videos/*
+!assets/reference-videos/.gitkeep
+assets/raw-footage/*
+!assets/raw-footage/.gitkeep
+
