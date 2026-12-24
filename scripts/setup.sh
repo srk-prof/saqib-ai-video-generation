@@ -57,9 +57,9 @@ python3 -m pip install --quiet --no-input -r requirements.txt
 ffmpeg -version | head -n 1
 ffprobe -version | head -n 1
 echo "yt-dlp $(yt-dlp --version)"
-python3 -c "import numpy, PIL, scipy, torch, whisper; print('Python media stack OK:', numpy.__version__, PIL.__version__, scipy.__version__, torch.__version__, whisper.__version__)"
+python3 -c "import numpy, PIL, scipy, torch, whisper, faster_whisper, av, cv2; print('Python media stack OK:', numpy.__version__, PIL.__version__, scipy.__version__, torch.__version__, whisper.__version__, faster_whisper.__version__, av.__version__, cv2.__version__)"
 
-# Phase 3 Node.js rendering engines (Remotion & HyperFrames — idempotent)
+# Phase 3 & 4 Node.js rendering engines (Remotion, HyperFrames, Claude Shorts Remotion — idempotent)
 if command -v npm >/dev/null 2>&1; then
   if [ -f "engines/remotion/package-lock.json" ]; then
     if [ ! -x "engines/remotion/node_modules/.bin/remotion" ]; then
@@ -73,5 +73,11 @@ if command -v npm >/dev/null 2>&1; then
       npm --prefix engines/hyperframes ci --no-audit --no-fund
     fi
     echo "HyperFrames OK: $(engines/hyperframes/node_modules/.bin/hyperframes --version)"
+  fi
+  if [ -f "engines/claude-shorts/remotion/package-lock.json" ]; then
+    if [ ! -x "engines/claude-shorts/remotion/node_modules/.bin/remotion" ]; then
+      npm --prefix engines/claude-shorts/remotion ci --no-audit --no-fund
+    fi
+    echo "Claude Shorts Remotion OK: $(node -p "require('./engines/claude-shorts/remotion/node_modules/remotion/package.json').version")"
   fi
 fi

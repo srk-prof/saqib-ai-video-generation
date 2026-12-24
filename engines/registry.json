@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0",
   "system": "SAQIB AI VIDEO GENERATION",
-  "phase": "3.0-remotion-hyperframes",
+  "phase": "4.0-intelligent-editing",
   "planned_external_repositories": 15,
-  "installed_external_repositories": 6,
-  "remaining_external_repositories": 9,
+  "installed_external_repositories": 8,
+  "remaining_external_repositories": 7,
   "engines": [
     {
       "id": "yt-dlp",
@@ -102,6 +102,40 @@
       "cli_adapter": "engines/hyperframes/",
       "doctor_summary": "Required checks passed (2 optional local fallbacks not installed: Kokoro TTS, MusicGen)",
       "smoke_test": "PASS (2.000s 1080x1920 30fps h264/yuv420p, 60 frames, 570282 bytes, rendered in 7.9s, --no-browser-gpu --workers 2)",
+      "status": "installed-verified"
+    },
+    {
+      "id": "ghost-editor",
+      "repository": "https://github.com/kurbaitaev/ghost-editor",
+      "version_or_tag": "v0.5.0",
+      "pinned_commit": "daff16f62155f4d21877700dcc69c5b0bfb5a48f",
+      "license": "MIT",
+      "paid_api_required": false,
+      "optional_api_keys_disabled": [
+        "GEMINI_API_KEY",
+        "ELEVENLABS_API_KEY",
+        "ZERNIO (excluded)"
+      ],
+      "compute_tier": "cpu-ok",
+      "role": "Intelligent talking-head reel editor (20 recipes, 7 presets, best-take selection, pause cuts, SFX/LUT library, QA scripts)",
+      "skill_path": ".agents/skills/ghost-intelligent-editor",
+      "cli_adapter": "engines/ghost-editor/",
+      "smoke_test": "PASS (63 Python scripts compile clean, 20 recipes & 7 presets valid, autocut.py exit 0)",
+      "status": "installed-verified"
+    },
+    {
+      "id": "claude-shorts",
+      "repository": "https://github.com/AgriciDaniel/claude-shorts",
+      "version_or_tag": "v1.0.0",
+      "pinned_commit": "a369fad9d84287edbb8fa3ab515f268e770f683b",
+      "license": "MIT",
+      "paid_api_required": false,
+      "compute_tier": "cpu-ok",
+      "role": "Long-form to short-form vertical clipping, segment scoring, audio-aware boundary snapping, Remotion Bold/Bounce/Clean captions",
+      "skill_path": ".agents/skills/intelligent-shorts-editor",
+      "cli_adapter": "engines/claude-shorts/",
+      "whisper_adapter": "scripts/whisper_to_shorts_json.py",
+      "smoke_test": "PASS (faster-whisper 1.2.1 CPU int8 + av 15.1.0, snap_boundaries.py, 2.048s 1080x1920 30fps Remotion BoldCaptions render visually verified)",
       "status": "installed-verified"
     }
   ]

@@ -3,3 +3,6 @@ pillow>=11.0.0
 scipy>=1.14.0
 yt-dlp==2026.12.12
 openai-whisper @ git+https://github.com/openai/whisper.git@86098128c0b4f24f0e2aa2994de830614b474227
+faster-whisper>=1.0.0
+av>=12,<16
+opencv-python-headless>=4.8.0

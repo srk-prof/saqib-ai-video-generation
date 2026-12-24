@@ -1,0 +1,274 @@
+{
+  "language": "en",
+  "source_engine": "openai-whisper/base",
+  "duration": 14.3,
+  "word_count": 25,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 7.94,
+      "text": "Welcome to Saqib AI Video Generation, Phase 2 Corr engine, we integrated yt-dlp, Whisper",
+      "words": [
+        {
+          "word": "Welcome",
+          "start": 0.0,
+          "end": 0.78
+        },
+        {
+          "word": "to",
+          "start": 0.78,
+          "end": 1.14
+        },
+        {
+          "word": "Saqib",
+          "start": 1.14,
+          "end": 1.62
+        },
+        {
+          "word": "AI",
+          "start": 1.62,
+          "end": 1.88
+        },
+        {
+          "word": "Video",
+          "start": 1.88,
+          "end": 2.24
+        },
+        {
+          "word": "Generation,",
+          "start": 2.24,
+          "end": 2.98
+        },
+        {
+          "word": "Phase",
+          "start": 3.4,
+          "end": 3.7
+        },
+        {
+          "word": "2",
+          "start": 3.7,
+          "end": 3.98
+        },
+        {
+          "word": "Corr",
+          "start": 3.98,
+          "end": 4.38
+        },
+        {
+          "word": "engine,",
+          "start": 4.38,
+          "end": 4.74
+        },
+        {
+          "word": "we",
+          "start": 5.18,
+          "end": 5.26
+        },
+        {
+          "word": "integrated",
+          "start": 5.26,
+          "end": 5.72
+        },
+        {
+          "word": "yt",
+          "start": 5.72,
+          "end": 6.46
+        },
+        {
+          "word": "-dlp,",
+          "start": 6.46,
+          "end": 7.22
+        },
+        {
+          "word": "Whisper",
+          "start": 7.58,
+          "end": 7.94
+        }
+      ]
+    },
+    {
+      "start": 7.94,
+      "end": 14.3,
+      "text": "Captions, and FFmpeg, optical real, motion graphics, and Phase 3.",
+      "words": [
+        {
+          "word": "Captions,",
+          "start": 7.94,
+          "end": 8.66
+        },
+        {
+          "word": "and",
+          "start": 9.0,
+          "end": 9.18
+        },
+        {
+          "word": "FFmpeg,",
+          "start": 9.18,
+          "end": 10.42
+        },
+        {
+          "word": "optical",
+          "start": 10.66,
+          "end": 10.76
+        },
+        {
+          "word": "real,",
+          "start": 10.76,
+          "end": 11.54
+        },
+        {
+          "word": "motion",
+          "start": 11.92,
+          "end": 12.32
+        },
+        {
+          "word": "graphics,",
+          "start": 12.32,
+          "end": 12.94
+        },
+        {
+          "word": "and",
+          "start": 13.32,
+          "end": 13.6
+        },
+        {
+          "word": "Phase",
+          "start": 13.6,
+          "end": 13.92
+        },
+        {
+          "word": "3.",
+          "start": 13.92,
+          "end": 14.3
+        }
+      ]
+    }
+  ],
+  "captions": [
+    {
+      "text": "Welcome",
+      "startMs": 0,
+      "endMs": 780
+    },
+    {
+      "text": " to",
+      "startMs": 780,
+      "endMs": 1140
+    },
+    {
+      "text": " Saqib",
+      "startMs": 1140,
+      "endMs": 1620
+    },
+    {
+      "text": " AI",
+      "startMs": 1620,
+      "endMs": 1880
+    },
+    {
+      "text": " Video",
+      "startMs": 1880,
+      "endMs": 2240
+    },
+    {
+      "text": " Generation,",
+      "startMs": 2240,
+      "endMs": 2980
+    },
+    {
+      "text": " Phase",
+      "startMs": 3400,
+      "endMs": 3700
+    },
+    {
+      "text": " 2",
+      "startMs": 3700,
+      "endMs": 3980
+    },
+    {
+      "text": " Corr",
+      "startMs": 3980,
+      "endMs": 4380
+    },
+    {
+      "text": " engine,",
+      "startMs": 4380,
+      "endMs": 4740
+    },
+    {
+      "text": " we",
+      "startMs": 5180,
+      "endMs": 5260
+    },
+    {
+      "text": " integrated",
+      "startMs": 5260,
+      "endMs": 5720
+    },
+    {
+      "text": " yt",
+      "startMs": 5720,
+      "endMs": 6460
+    },
+    {
+      "text": " -dlp,",
+      "startMs": 6460,
+      "endMs": 7220
+    },
+    {
+      "text": " Whisper",
+      "startMs": 7580,
+      "endMs": 7940
+    },
+    {
+      "text": " Captions,",
+      "startMs": 7940,
+      "endMs": 8660
+    },
+    {
+      "text": " and",
+      "startMs": 9000,
+      "endMs": 9180
+    },
+    {
+      "text": " FFmpeg,",
+      "startMs": 9180,
+      "endMs": 10420
+    },
+    {
+      "text": " optical",
+      "startMs": 10660,
+      "endMs": 10760
+    },
+    {
+      "text": " real,",
+      "startMs": 10760,
+      "endMs": 11540
+    },
+    {
+      "text": " motion",
+      "startMs": 11920,
+      "endMs": 12320
+    },
+    {
+      "text": " graphics,",
+      "startMs": 12320,
+      "endMs": 12940
+    },
+    {
+      "text": " and",
+      "startMs": 13320,
+      "endMs": 13600
+    },
+    {
+      "text": " Phase",
+      "startMs": 13600,
+      "endMs": 13920
+    },
+    {
+      "text": " 3.",
+      "startMs": 13920,
+      "endMs": 14300
+    }
+  ]
+}

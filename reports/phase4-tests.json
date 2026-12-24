@@ -1,0 +1,155 @@
+{
+  "tests": [
+    {
+      "name": "Dependency & CPU compatibility check",
+      "status": "PASS",
+      "faster_whisper": "1.2.1",
+      "ctranslate2": "4.9.4",
+      "cpu_compute_types": [
+        "float32",
+        "int16",
+        "int8",
+        "int8_float32"
+      ],
+      "opencv_headless": "5.1.0",
+      "torch": "2.16.0+cpu",
+      "cuda_available": false,
+      "openai_whisper": "20250625",
+      "detect_gpu": {
+        "gpu_detected": false,
+        "gpu_name": "none",
+        "driver_version": "none",
+        "nvenc_available": false,
+        "encoders": [],
+        "cuda_filters": [],
+        "recommendation": "No GPU detected, using CPU encoding"
+      }
+    },
+    {
+      "name": "Python script syntax verification (py_compile)",
+      "status": "PASS",
+      "ghost_editor_py_count": 63,
+      "claude_shorts_py_count": 4,
+      "errors": []
+    },
+    {
+      "name": "Node.js engine dependencies check",
+      "status": "PASS",
+      "claude_shorts_remotion_bin": true,
+      "phase3_remotion_bin": true,
+      "phase3_hyperframes_version": "0.10.69"
+    },
+    {
+      "name": "Skill discovery & SKILL.md frontmatter check",
+      "status": "PASS",
+      "skill_count": 17,
+      "skills": [
+        "core-video-editor",
+        "ffmpeg-skill",
+        "ffmpeg-usage",
+        "ghost-intelligent-editor",
+        "hyperframes",
+        "hyperframes-cli",
+        "hyperframes-video-engine",
+        "intelligent-shorts-editor",
+        "intelligent-video-director",
+        "media-acquisition",
+        "multilingual-transcription",
+        "remotion-best-practices",
+        "remotion-captions",
+        "remotion-create",
+        "remotion-render",
+        "remotion-video-engine",
+        "video-rendering-router"
+      ],
+      "invalid": [],
+      "phase4_required_present": true
+    },
+    {
+      "name": "Transcription compatibility (adapter + faster-whisper CPU INT8)",
+      "status": "PASS",
+      "adapter_words": 25,
+      "adapter_output": "reports/phase4_demo_shorts_transcript.json",
+      "faster_whisper_model": "tiny (cpu int8)",
+      "faster_whisper_ok": true,
+      "faster_whisper_words": 4,
+      "faster_whisper_language": "en",
+      "faster_whisper_text": "Testing Fast CPU Captions."
+    },
+    {
+      "name": "Synthetic segment selection & audio-aware boundary snapping",
+      "status": "PASS",
+      "input_window": [
+        0.4,
+        7.6
+      ],
+      "snapped_result": {
+        "segments": [
+          {
+            "id": 1,
+            "start": 0.0,
+            "end": 8.24,
+            "title": "Intro Hook",
+            "score": 8.4,
+            "duration": 8.24
+          }
+        ]
+      }
+    },
+    {
+      "name": "Ghost Editor recipes, presets, and autocut.py check",
+      "status": "PASS",
+      "recipe_count": 20,
+      "recipes": [
+        "caption-news",
+        "clean-os",
+        "data-story",
+        "explainer-vector",
+        "halftone-dossier",
+        "hologram-hud",
+        "kinetic-doc",
+        "news-package",
+        "paper-collage",
+        "pov-montage",
+        "product-page",
+        "result-podcast",
+        "seoul-list",
+        "solomon",
+        "stan-style",
+        "step-deck",
+        "swiss-grid",
+        "tactile-paper",
+        "telestrator",
+        "whiteboard"
+      ],
+      "style_presets": [
+        "cinematic",
+        "clean",
+        "editorial",
+        "kinetic",
+        "launch",
+        "meme",
+        "pop"
+      ],
+      "style_errors": [],
+      "autocut_exit_code": 0,
+      "autocut_sample": "[{\"a\": 0.0, \"b\": 15.0}]\n\n1 takes, 15.00s kept of 15.00s (0.00s of pauses removed)"
+    },
+    {
+      "name": "Claude Shorts 2-second Remotion caption template render",
+      "status": "PASS",
+      "output_path": "exports/smoke_claude_shorts_2s_1080x1920_30fps.mp4",
+      "size_bytes": 746674,
+      "resolution": "1080x1920",
+      "aspect_ratio": "9:16",
+      "fps": 30.0,
+      "frames": 60,
+      "duration_s": 2.048,
+      "codec": "h264",
+      "pix_fmt": "yuvj420p",
+      "mad_vs_input_bg": 2.983,
+      "motion_mad_0.3s_to_1.5s": 5.552,
+      "browser_reused": true
+    }
+  ]
+}
