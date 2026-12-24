@@ -90,9 +90,10 @@ Do not modify this contract without documenting the decision in `reports/`.
 
 ---
 
-## Active Skill & License Governance (Updated Phase 5)
+## Active Skill & License Governance (Updated Phase 6)
 
-- **Skill Registry:** [`engines/skills-registry.json`](engines/skills-registry.json) tracks all **42** validated `.agents/skills/` entries, upstream origins, licenses, avoided duplicates, and deferred/blocked items.
-- **Spatial Talking Head Foundation:** Reusable parameterized Remotion components live in `engines/remotion/src/components/spatial/` (typed hooks prepared for future presenter segmentation, tracking, and Phase 6 Three.js 3D layers).
+- **Skill Registry:** [`engines/skills-registry.json`](engines/skills-registry.json) tracks all **77** validated `.agents/skills/` entries, upstream origins, licenses, avoided duplicates, and deferred/blocked items.
+- **Spatial Talking Head Foundation:** Reusable parameterized 2.5D Remotion components live in `engines/remotion/src/components/spatial/` and genuine WebGL2 Three.js components live in `engines/remotion/src/components/three/` (typed occlusion hooks prepared for Phase 8 presenter segmentation/alpha masking).
+- **3D CPU Rendering:** Three.js `0.188.0` + `@react-three/fiber 9.8.2` + `@react-three/drei 10.7.9` + `@remotion/three 4.0.551` run deterministically via WebGL2 ANGLE/SwiftShader (`--gl=swangle --concurrency=1`). Never silently substitute flat CSS for a failed 3D render.
 - **Redistribution Policy:** Never copy files from repositories lacking an explicit open-source license or redistribution grant (e.g., `mattypark/Motion-graphics-skill` is recorded as `BLOCKED` and excluded).
 

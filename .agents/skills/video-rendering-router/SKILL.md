@@ -20,18 +20,21 @@ Routes every video task to the **single most appropriate local CPU-compatible en
 | Complex kinetic typography, animated React captions (`@remotion/captions`), data visualizations driven by JS/TS arrays | **Remotion** | [`remotion-video-engine`](../remotion-video-engine/SKILL.md) | Spring physics, frame-accurate React hooks |
 | HTML/CSS/SVG/Canvas web-native animations, UI mockups, website-style motion | **HyperFrames** | [`hyperframes-video-engine`](../hyperframes-video-engine/SKILL.md) | Direct HTML/CSS fidelity, Apache-2.0, zero React boilerplate |
 | Quick web-styled cards, slideshows, SVG/CSS transitions, single-file editable compositions | **HyperFrames** | [`hyperframes-video-engine`](../hyperframes-video-engine/SKILL.md) | Lightweight standalone HTML project editable in browser |
-| Full raw-footage edit + custom motion-graphics intro/overlay | **Hybrid (only when required):** Render graphic layer in Remotion **or** HyperFrames → assemble/grade/loudnorm/export in FFmpeg | Selected renderer + `ffmpeg-skill` | Only combine when real camera footage must be edited around generated motion graphics |
+| Genuine 3D scenes, orbiting cameras, 3D device mockups, curved 3D carousels, PBR lighting/shadows, video textures | **Three.js + Remotion** | [`threejs-scene-director`](../threejs-scene-director/SKILL.md) / [`remotion-three-renderer`](../remotion-three-renderer/SKILL.md) | Real WebGL2 `ThreeCanvas` (`--gl=swangle` on CPU); never fake 3D with flat CSS when 3D is requested |
+| Full raw-footage edit + custom motion-graphics intro/overlay | **Hybrid (only when required):** Render graphic layer in Remotion/Three.js **or** HyperFrames → assemble/grade/loudnorm/export in FFmpeg | Selected renderer + `ffmpeg-skill` | Only combine when real camera footage must be edited around generated motion graphics |
 
 ## Decision Shortcut
 
 1. **Editing existing footage or audio only?** → Use **FFmpeg** (`ffmpeg-skill`). Stop.
-2. **Building reusable React/TypeScript parameterized motion templates or `@remotion/captions`?** → Use **Remotion** (`remotion-video-engine`).
-3. **Building HTML/CSS/SVG/Canvas animations or web-native layouts?** → Use **HyperFrames** (`hyperframes-video-engine`).
-4. **Always finish** with FFprobe verification (`probe.py` / `ffprobe`) and frame visual inspection (`look.py` / `ffmpeg` snapshot).
+2. **Genuine 3D scenes, cameras, mockups, lighting, or shaders?** → Use **Three.js + `@remotion/three`** (`threejs-scene-director`).
+3. **Building reusable React/TypeScript parameterized motion templates or `@remotion/captions`?** → Use **Remotion** (`remotion-video-engine`).
+4. **Building HTML/CSS/SVG/Canvas animations or web-native layouts?** → Use **HyperFrames** (`hyperframes-video-engine`).
+5. **Always finish** with FFprobe verification (`probe.py` / `ffprobe`) and frame visual inspection (`look.py` / `ffmpeg` snapshot).
 
 ## Permanent Guardrails
 
 - Never combine Remotion AND HyperFrames in the same render unless the user explicitly asks to port or compare them.
-- Never substitute an FFmpeg-only output for a requested Remotion or HyperFrames render.
+- Never silently replace a failed Three.js 3D render with flat CSS animation, and never substitute FFmpeg-only output for a requested Remotion or HyperFrames render.
+- Report software WebGL (`SwiftShader` / `swangle`) limitations honestly.
 - Default export standard: `1080×1920`, `9:16`, `30 FPS` CFR, `H.264` (`libx264`, `yuv420p`, `+faststart`), `AAC` `48 kHz` stereo when audio is present.
 - Zero paid cloud rendering or external APIs without explicit user approval.

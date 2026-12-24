@@ -1,0 +1,99 @@
+{
+  "tests": [
+    {
+      "id": 1,
+      "name": "Three.js / R3F / Drei / @remotion/three dependency check",
+      "status": "VERIFIED",
+      "versions": {
+        "three": "0.188.0",
+        "r3f": "9.8.2",
+        "drei": "10.7.9",
+        "remotion": "4.0.551",
+        "remotion_three": "4.0.551",
+        "react": "19.1.0"
+      }
+    },
+    {
+      "id": 2,
+      "name": "WebGL2 & software renderer (SwiftShader) check",
+      "status": "VERIFIED",
+      "probe": {
+        "webgl2": true,
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "shading_language": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+        "vendor": "Google Inc. (Google)",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "max_texture_size": 8192
+      }
+    },
+    {
+      "id": 3,
+      "name": "Basic 3D geometry & HeroEmblem (Phase6SmokeTest.tsx)",
+      "status": "VERIFIED",
+      "file": "engines/remotion/src/compositions/Phase6SmokeTest.tsx",
+      "tsc_ok": true
+    },
+    {
+      "id": 4,
+      "name": "Perspective camera orbit/dolly rig (camera.tsx)",
+      "status": "VERIFIED",
+      "file": "engines/remotion/src/components/three/camera.tsx",
+      "tsc_ok": true
+    },
+    {
+      "id": 5,
+      "name": "Floating 3D card & curved carousel (SpatialCards3D.tsx)",
+      "status": "VERIFIED",
+      "file": "engines/remotion/src/components/three/SpatialCards3D.tsx",
+      "tsc_ok": true
+    },
+    {
+      "id": 6,
+      "name": "3D device mockups (DeviceMockups3D.tsx)",
+      "status": "VERIFIED",
+      "file": "engines/remotion/src/components/three/DeviceMockups3D.tsx",
+      "tsc_ok": true
+    },
+    {
+      "id": 7,
+      "name": "Lighting & shadow floor rig (LightingRig.tsx)",
+      "status": "VERIFIED",
+      "file": "engines/remotion/src/components/three/LightingRig.tsx",
+      "tsc_ok": true
+    },
+    {
+      "id": 8,
+      "name": "CanvasTexture & VideoTexture helpers (textures.ts)",
+      "status": "VERIFIED",
+      "file": "engines/remotion/src/components/three/textures.ts",
+      "tsc_ok": true
+    },
+    {
+      "id": 9,
+      "name": "Deterministic frame animation & skill validation",
+      "status": "VERIFIED",
+      "non_deterministic_files": [],
+      "total_valid_skills": 77,
+      "invalid_skills": []
+    },
+    {
+      "id": 10,
+      "name": "Remotion + Three.js 2.5s WebGL2 MP4 render & FFprobe",
+      "status": "VERIFIED",
+      "output_path": "exports/smoke_phase6_threejs_2p5s_540x960_30fps.mp4",
+      "size_bytes": 473058,
+      "resolution": "540x960",
+      "aspect_ratio": "9:16",
+      "fps": 30.0,
+      "nb_frames": 75,
+      "duration_s": 2.5,
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "mean_luma_midframe": 41.26,
+      "motion_mads": [
+        35.623,
+        31.104
+      ]
+    }
+  ]
+}

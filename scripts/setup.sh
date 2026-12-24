@@ -66,7 +66,7 @@ if command -v npm >/dev/null 2>&1; then
       npm --prefix engines/remotion ci --no-audit --no-fund
     fi
     (cd engines/remotion && node_modules/.bin/remotion browser ensure >/dev/null)
-    echo "Remotion OK: $(node -p "require('./engines/remotion/node_modules/remotion/package.json').version") (shapes=$(node -p "require('./engines/remotion/node_modules/@remotion/shapes/package.json').version"), lottie=$(node -p "require('./engines/remotion/node_modules/@remotion/lottie/package.json').version"), lottie-web=$(node -p "require('./engines/remotion/node_modules/lottie-web/package.json').version"), gsap=$(node -p "require('./engines/remotion/node_modules/gsap/package.json').version"))"
+    echo "Remotion OK: $(node -p "require('./engines/remotion/node_modules/remotion/package.json').version") (shapes=$(node -p "require('./engines/remotion/node_modules/@remotion/shapes/package.json').version"), lottie=$(node -p "require('./engines/remotion/node_modules/@remotion/lottie/package.json').version"), lottie-web=$(node -p "require('./engines/remotion/node_modules/lottie-web/package.json').version"), gsap=$(node -p "require('./engines/remotion/node_modules/gsap/package.json').version"), three=$(node -p "require('./engines/remotion/node_modules/three/package.json').version"), r3f=$(node -p "require('./engines/remotion/node_modules/@react-three/fiber/package.json').version"), drei=$(node -p "require('./engines/remotion/node_modules/@react-three/drei/package.json').version"), remThree=$(node -p "require('./engines/remotion/node_modules/@remotion/three/package.json').version"))"
   fi
   if [ -f "engines/hyperframes/package-lock.json" ]; then
     if [ ! -x "engines/hyperframes/node_modules/.bin/hyperframes" ]; then

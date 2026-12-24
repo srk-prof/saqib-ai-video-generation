@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "phase": "5.0-advanced-motion-graphics",
-  "total_active_skills": 42,
+  "phase": "6.0-threejs-3d-engine",
+  "total_active_skills": 77,
   "invalid_frontmatters": 0,
   "groups": {
     "phase2_core_editing": [
@@ -59,22 +59,84 @@
       "professional-animation-timing",
       "intelligent-sound-design",
       "motion-graphics-quality-control"
+    ],
+    "phase6_cloudai_threejs_skills_mit": [
+      "threejs-animation",
+      "threejs-asset-pipeline",
+      "threejs-audio",
+      "threejs-exporters",
+      "threejs-fundamentals",
+      "threejs-geometry",
+      "threejs-interaction",
+      "threejs-labels",
+      "threejs-lighting",
+      "threejs-loaders",
+      "threejs-materials",
+      "threejs-performance",
+      "threejs-postprocessing",
+      "threejs-react-three-fiber",
+      "threejs-shaders",
+      "threejs-textures"
+    ],
+    "phase6_impertio_threejs_skills_mit": [
+      "threejs-agents-model-optimizer",
+      "threejs-agents-scene-builder",
+      "threejs-core-math",
+      "threejs-core-renderer",
+      "threejs-core-scene-graph",
+      "threejs-errors-performance",
+      "threejs-errors-rendering",
+      "threejs-impl-drei",
+      "threejs-impl-shadows"
+    ],
+    "phase6_custom_antigravity_skills": [
+      "threejs-scene-director",
+      "cinematic-3d-camera",
+      "threejs-lighting-materials",
+      "3d-device-mockups",
+      "spatial-3d-compositor",
+      "threejs-video-textures",
+      "advanced-3d-animation",
+      "remotion-three-renderer",
+      "cpu-3d-optimization",
+      "3d-visual-quality-control"
     ]
   },
   "duplicates_avoided": [
-    "iart-ai/motion-skills: remotion-video (covered by remotion-video-engine & remotion-best-practices)",
-    "remotion-dev/skills: remotion-best-practices, remotion-captions, remotion-create, remotion-render (already integrated in Phase 3)"
+    "iart-ai/motion-skills: remotion-video",
+    "remotion-dev/skills: remotion-best-practices, remotion-captions, remotion-create, remotion-render",
+    "Impertio-Studio overlapping syntax/impl skills covered by CloudAI-X r188 skills: threejs-impl-animation, threejs-impl-audio, threejs-impl-lighting, threejs-impl-post-processing, threejs-impl-react-three-fiber, threejs-syntax-controls, threejs-syntax-geometries, threejs-syntax-loaders, threejs-syntax-materials, threejs-syntax-shaders, threejs-core-raycaster"
   ],
   "deferred_or_blocked": [
     {
       "name": "Barty-Bart/motion-graphics: object-separation",
       "status": "PARTIALLY COMPATIBLE",
-      "reason": "Requires SAM 2 segmentation model (156-898 MB, ~5s/frame on CPU); deferred beyond Phase 5"
+      "reason": "Requires SAM 2 segmentation model (156-898 MB); deferred to Phase 8"
     },
     {
       "name": "mattypark/Motion-graphics-skill: motion-video-director",
       "status": "BLOCKED",
       "reason": "Missing LICENSE file and redistribution grant; zero upstream files copied"
+    },
+    {
+      "name": "CloudAI-X: threejs-webxr & Impertio: threejs-impl-xr",
+      "status": "PARTIALLY COMPATIBLE",
+      "reason": "Requires WebXR / VR headset hardware"
+    },
+    {
+      "name": "Impertio: threejs-impl-webgpu",
+      "status": "PARTIALLY COMPATIBLE",
+      "reason": "WebGPU backend unavailable under headless CPU SwiftShader; WebGL2 used"
+    },
+    {
+      "name": "CloudAI-X: threejs-physics & Impertio: threejs-impl-physics",
+      "status": "PARTIALLY COMPATIBLE",
+      "reason": "External WASM physics engines (Rapier/Cannon) not installed"
+    },
+    {
+      "name": "Impertio: threejs-impl-ifc-viewer",
+      "status": "PARTIALLY COMPATIBLE",
+      "reason": "BIM/IFC CAD viewer (web-ifc) outside video scope and not installed"
     }
   ]
 }

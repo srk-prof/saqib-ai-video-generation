@@ -10,20 +10,25 @@
     "render:smoke": "remotion render src/index.ts SmokeTest ../../exports/smoke_remotion_2s_1080x1920_30fps.mp4 --codec=h264 --pixel-format=yuv420p --concurrency=2 --gl=swangle"
   },
   "dependencies": {
+    "@react-three/drei": "10.7.9",
+    "@react-three/fiber": "9.8.2",
     "@remotion/bundler": "4.0.551",
     "@remotion/captions": "4.0.551",
     "@remotion/cli": "4.0.551",
     "@remotion/lottie": "4.0.551",
     "@remotion/renderer": "4.0.551",
     "@remotion/shapes": "4.0.551",
+    "@remotion/three": "4.0.551",
     "gsap": "3.15.1",
     "lottie-web": "5.13.0",
     "react": "19.1.0",
     "react-dom": "19.1.0",
-    "remotion": "4.0.551"
+    "remotion": "4.0.551",
+    "three": "0.188.0"
   },
   "devDependencies": {
     "@types/react": "19.1.2",
+    "@types/three": "0.188.0",
     "typescript": "5.8.3"
   }
 }

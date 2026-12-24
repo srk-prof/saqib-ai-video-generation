@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
   "system": "SAQIB AI VIDEO GENERATION",
-  "phase": "5.0-advanced-motion-graphics",
+  "phase": "6.0-threejs-3d-engine",
   "planned_external_repositories": 15,
-  "verified_external_repositories": 10,
+  "verified_external_repositories": 15,
   "blocked_external_repositories": 1,
-  "note": "remotion-dev/skills mirrors remotion-dev/remotion/packages/skills and is tracked separately as supplemental_verified; mattypark/Motion-graphics-skill is BLOCKED (missing upstream license) and no files were copied.",
+  "note": "Phases 2-6 verified 15 external GitHub repositories (10 from Phases 2-5 + 5 Three.js repos/libraries in Phase 6). supplemental_repositories tracks remotion-dev/skills; mattypark/Motion-graphics-skill remains BLOCKED (missing license, zero files copied).",
   "engines": [
     {
       "id": "yt-dlp",
@@ -164,6 +164,71 @@
       "phase": 5,
       "files_copied": false,
       "status": "BLOCKED"
+    },
+    {
+      "id": "cloudai-threejs-skills",
+      "repository": "https://github.com/CloudAI-X/threejs-skills",
+      "version_or_tag": "main (targets r188)",
+      "pinned_commit": "9dd1234d3a3bbc23be6d0d46bce63c2962b940c6",
+      "license": "MIT",
+      "paid_api_required": false,
+      "compute_tier": "cpu-ok",
+      "phase": 6,
+      "skills_discovered": 18,
+      "skills_integrated": 16,
+      "skills_deferred": ["threejs-webxr", "threejs-physics"],
+      "status": "VERIFIED"
+    },
+    {
+      "id": "impertio-threejs-skills",
+      "repository": "https://github.com/Impertio-Studio/Three.js-Claude-Skill-Package",
+      "version_or_tag": "v1.1.1",
+      "pinned_commit": "6c190f0db95d6e4b77d7843d181c6d3325c09d0e",
+      "license": "MIT",
+      "paid_api_required": false,
+      "compute_tier": "cpu-ok",
+      "phase": 6,
+      "skills_discovered": 24,
+      "skills_integrated": 9,
+      "skills_deferred": ["threejs-impl-xr", "threejs-impl-webgpu", "threejs-impl-physics", "threejs-impl-ifc-viewer"],
+      "duplicates_avoided": 11,
+      "status": "VERIFIED"
+    },
+    {
+      "id": "three-js",
+      "repository": "https://github.com/mrdoob/three.js",
+      "version_or_tag": "r188 (three@0.188.0)",
+      "pinned_commit": "0fe7e6bb91025073059da5e532e569a2e0f377a0",
+      "license": "MIT",
+      "paid_api_required": false,
+      "compute_tier": "cpu-ok",
+      "phase": 6,
+      "cli_adapter": "engines/remotion/src/components/three/",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "react-three-fiber",
+      "repository": "https://github.com/pmndrs/react-three-fiber",
+      "version_or_tag": "v9.8.2",
+      "pinned_commit": "d23a8b4b6415ba8df3516a37d379c076c5343e28",
+      "license": "MIT",
+      "paid_api_required": false,
+      "compute_tier": "cpu-ok",
+      "phase": 6,
+      "react_compat": "19.1.0",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "drei",
+      "repository": "https://github.com/pmndrs/drei",
+      "version_or_tag": "v10.7.9",
+      "pinned_commit": "cde4f6aedb2a8a2cc22ea6b6b5209ce4dca3d823",
+      "license": "MIT",
+      "paid_api_required": false,
+      "compute_tier": "cpu-ok",
+      "phase": 6,
+      "r3f_compat": "9.8.2",
+      "status": "VERIFIED"
     }
   ],
   "supplemental_repositories": [
