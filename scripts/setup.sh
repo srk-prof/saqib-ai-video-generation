@@ -66,13 +66,13 @@ if command -v npm >/dev/null 2>&1; then
       npm --prefix engines/remotion ci --no-audit --no-fund
     fi
     (cd engines/remotion && node_modules/.bin/remotion browser ensure >/dev/null)
-    echo "Remotion OK: $(node -p "require('./engines/remotion/node_modules/remotion/package.json').version")"
+    echo "Remotion OK: $(node -p "require('./engines/remotion/node_modules/remotion/package.json').version") (shapes=$(node -p "require('./engines/remotion/node_modules/@remotion/shapes/package.json').version"), lottie=$(node -p "require('./engines/remotion/node_modules/@remotion/lottie/package.json').version"), lottie-web=$(node -p "require('./engines/remotion/node_modules/lottie-web/package.json').version"), gsap=$(node -p "require('./engines/remotion/node_modules/gsap/package.json').version"))"
   fi
   if [ -f "engines/hyperframes/package-lock.json" ]; then
     if [ ! -x "engines/hyperframes/node_modules/.bin/hyperframes" ]; then
       npm --prefix engines/hyperframes ci --no-audit --no-fund
     fi
-    echo "HyperFrames OK: $(engines/hyperframes/node_modules/.bin/hyperframes --version)"
+    echo "HyperFrames OK: $(engines/hyperframes/node_modules/.bin/hyperframes --version) (gsap=$(node -p "require('./engines/hyperframes/node_modules/gsap/package.json').version"))"
   fi
   if [ -f "engines/claude-shorts/remotion/package-lock.json" ]; then
     if [ ! -x "engines/claude-shorts/remotion/node_modules/.bin/remotion" ]; then

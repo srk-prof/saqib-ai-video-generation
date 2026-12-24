@@ -87,3 +87,12 @@ Each of the 15 planned external GitHub repositories will be integrated into `eng
 - Registration entry in `engines/registry.json`
 
 Do not modify this contract without documenting the decision in `reports/`.
+
+---
+
+## Active Skill & License Governance (Updated Phase 5)
+
+- **Skill Registry:** [`engines/skills-registry.json`](engines/skills-registry.json) tracks all **42** validated `.agents/skills/` entries, upstream origins, licenses, avoided duplicates, and deferred/blocked items.
+- **Spatial Talking Head Foundation:** Reusable parameterized Remotion components live in `engines/remotion/src/components/spatial/` (typed hooks prepared for future presenter segmentation, tracking, and Phase 6 Three.js 3D layers).
+- **Redistribution Policy:** Never copy files from repositories lacking an explicit open-source license or redistribution grant (e.g., `mattypark/Motion-graphics-skill` is recorded as `BLOCKED` and excluded).
+

@@ -30,6 +30,7 @@ reports/frames/
 reports/phase2_frames/
 reports/phase3_frames/
 reports/phase4_frames/
+reports/phase5_frames/
 engines/hyperframes/smoke/.hyperframes/
 engines/remotion/.remotion/
 engines/claude-shorts/remotion/.remotion/

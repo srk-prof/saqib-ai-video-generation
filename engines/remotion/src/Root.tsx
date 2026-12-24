@@ -2,6 +2,7 @@ import React from 'react';
 import {Composition} from 'remotion';
 import {SmokeTest} from './compositions/SmokeTest';
 import {VerticalTemplate} from './compositions/VerticalTemplate';
+import {Phase5SmokeTest} from './compositions/Phase5SmokeTest';
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -10,6 +11,14 @@ export const RemotionRoot: React.FC = () => {
         id="SmokeTest"
         component={SmokeTest}
         durationInFrames={60}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Phase5SmokeTest"
+        component={Phase5SmokeTest}
+        durationInFrames={120}
         fps={30}
         width={1080}
         height={1920}

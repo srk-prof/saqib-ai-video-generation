@@ -1,0 +1,138 @@
+{
+  "tests": [
+    {
+      "id": 1,
+      "name": "Skill discovery & YAML frontmatter validation",
+      "status": "VERIFIED",
+      "total_valid_skills": 42,
+      "invalid_skills": [],
+      "missing_custom": [],
+      "skills": [
+        "advanced-motion-director",
+        "animated-infographic",
+        "animated-ui-graphics",
+        "animation-principles",
+        "chart-animation",
+        "core-video-editor",
+        "explainer-default",
+        "explainer-engaging",
+        "explainer-high-energy",
+        "explainer-video",
+        "ffmpeg-skill",
+        "ffmpeg-usage",
+        "ghost-intelligent-editor",
+        "hyperframes",
+        "hyperframes-cli",
+        "hyperframes-video-engine",
+        "intelligent-shorts-editor",
+        "intelligent-sound-design",
+        "intelligent-video-director",
+        "javascript-animation",
+        "kinetic-typography-engine",
+        "lower-thirds",
+        "media-acquisition",
+        "motion-art-direction",
+        "motion-broll",
+        "motion-graphics-quality-control",
+        "multilingual-transcription",
+        "professional-animation-timing",
+        "remotion-best-practices",
+        "remotion-captions",
+        "remotion-create",
+        "remotion-elements",
+        "remotion-markup",
+        "remotion-multimedia",
+        "remotion-render",
+        "remotion-video-engine",
+        "repo-launch-video",
+        "sound-effects",
+        "spatial-motion-compositor",
+        "speech-synchronized-motion",
+        "talking-head-b-roll",
+        "video-rendering-router"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Motion graphics dependency verification",
+      "status": "VERIFIED",
+      "versions": {
+        "remotion": "4.0.551",
+        "shapes": "4.0.551",
+        "lottie": "4.0.551",
+        "lottie_web": "5.13.0",
+        "gsap_remotion": "3.15.1",
+        "gsap_hf": "3.15.1"
+      }
+    },
+    {
+      "id": 3,
+      "name": "Kinetic typography component (KineticKeyword.tsx)",
+      "status": "VERIFIED",
+      "component": "engines/remotion/src/components/spatial/KineticKeyword.tsx",
+      "tsc_no_emit_ok": true
+    },
+    {
+      "id": 4,
+      "name": "Floating UI card & cursor/CTA (FloatingUiPanel.tsx + DeviceMockups.tsx)",
+      "status": "VERIFIED",
+      "component": "engines/remotion/src/components/spatial/FloatingUiPanel.tsx",
+      "tsc_no_emit_ok": true
+    },
+    {
+      "id": 5,
+      "name": "Perspective carousel component (PerspectiveCarousel.tsx)",
+      "status": "VERIFIED",
+      "component": "engines/remotion/src/components/spatial/PerspectiveCarousel.tsx",
+      "tsc_no_emit_ok": true
+    },
+    {
+      "id": 6,
+      "name": "Spring, Bezier & stagger timing helpers (timing.ts)",
+      "status": "VERIFIED",
+      "component": "engines/remotion/src/components/spatial/timing.ts",
+      "tsc_no_emit_ok": true
+    },
+    {
+      "id": 7,
+      "name": "Audio waveform graphics (AudioWaveform.tsx)",
+      "status": "VERIFIED",
+      "component": "engines/remotion/src/components/spatial/AudioWaveform.tsx",
+      "tsc_no_emit_ok": true
+    },
+    {
+      "id": 8,
+      "name": "Speech timing integration (Whisper->Shorts captions JSON)",
+      "status": "VERIFIED",
+      "transcript_file": "reports/phase4_demo_shorts_transcript.json",
+      "word_count": 25
+    },
+    {
+      "id": 9,
+      "name": "CC0 sound effects library & frame-synced AAC mix",
+      "status": "VERIFIED",
+      "bundled_cc0_ogg_count": 109,
+      "mixed_audio_rms": 0.02559
+    },
+    {
+      "id": 10,
+      "name": "Combined 4-second spatial motion MP4 render (FFprobe + motion)",
+      "status": "VERIFIED",
+      "output_path": "exports/smoke_phase5_motion_4s_1080x1920_30fps.mp4",
+      "size_bytes": 987444,
+      "resolution": "1080x1920",
+      "aspect_ratio": "9:16",
+      "fps": 30.0,
+      "nb_frames": 120,
+      "duration_s": 4.0,
+      "video_codec": "h264",
+      "pix_fmt": "yuv420p",
+      "audio_codec": "aac",
+      "audio_sample_rate": 48000,
+      "motion_mads": [
+        5.498,
+        5.145
+      ]
+    }
+  ]
+}

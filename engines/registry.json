@@ -1,10 +1,11 @@
 {
   "schema_version": "1.0",
   "system": "SAQIB AI VIDEO GENERATION",
-  "phase": "4.0-intelligent-editing",
+  "phase": "5.0-advanced-motion-graphics",
   "planned_external_repositories": 15,
-  "installed_external_repositories": 8,
-  "remaining_external_repositories": 7,
+  "verified_external_repositories": 10,
+  "blocked_external_repositories": 1,
+  "note": "remotion-dev/skills mirrors remotion-dev/remotion/packages/skills and is tracked separately as supplemental_verified; mattypark/Motion-graphics-skill is BLOCKED (missing upstream license) and no files were copied.",
   "engines": [
     {
       "id": "yt-dlp",
@@ -14,11 +15,10 @@
       "license": "Unlicense",
       "paid_api_required": false,
       "compute_tier": "cpu-ok",
-      "role": "Authorized reference video acquisition, metadata extraction, and audio stem extraction",
+      "phase": 2,
       "skill_path": ".agents/skills/media-acquisition",
       "cli_adapter": "scripts/acquire_media.py",
-      "smoke_test": "TEST 01 PASS (real public CC metadata extracted via yt-dlp 2026.12.12)",
-      "status": "installed-verified"
+      "status": "VERIFIED"
     },
     {
       "id": "openai-whisper",
@@ -28,28 +28,23 @@
       "license": "MIT",
       "paid_api_required": false,
       "compute_tier": "cpu-ok",
-      "role": "Local multilingual speech transcription (English, Hindi, Hinglish) with SRT/VTT/JSON and word timestamps",
+      "phase": 2,
       "skill_path": ".agents/skills/multilingual-transcription",
       "cli_adapter": "scripts/transcribe_audio.py",
-      "model_default": "base (CPU; weights cached outside Git in ~/.cache/whisper/)",
-      "smoke_test": "TEST 02 PASS (CPU torch 2.16.0+cpu, SRT/VTT/JSON + word timestamps verified)",
-      "status": "installed-verified"
+      "status": "VERIFIED"
     },
     {
       "id": "ffmpeg-skill",
       "repository": "https://github.com/kajisho5/ffmpeg-skill",
       "version_or_tag": "v4.40.43",
-      "package_json_version": "4.40.44",
       "pinned_commit": "1613a319640d3c7795ead88772e50317bb980723",
       "license": "MIT",
       "paid_api_required": false,
       "compute_tier": "cpu-ok",
-      "role": "Primary executable FFmpeg editing engine (42 contract tools, probe-first/verify-last workflow)",
+      "phase": 2,
       "skill_path": ".agents/skills/ffmpeg-skill",
       "cli_adapter": ".agents/skills/ffmpeg-skill/scripts/",
-      "doctor_summary": "95 capabilities available, 0 required missing, 1 optional missing (external:parakeet)",
-      "smoke_test": "TEST 03/04/05/06/07 PASS (cut.py, join.py, caption.py, loudness.py, color.py, check.py, look.py)",
-      "status": "installed-verified"
+      "status": "VERIFIED"
     },
     {
       "id": "claude-ffmpeg-skill",
@@ -59,31 +54,28 @@
       "license": "MIT",
       "paid_api_required": false,
       "compute_tier": "cpu-ok",
-      "role": "Complementary FFmpeg recipe library and workflow reference adapted for Antigravity",
+      "phase": 2,
       "skill_path": ".agents/skills/ffmpeg-usage",
-      "cli_adapter": null,
-      "smoke_test": "Skill adapted cleanly; role split documented without duplicating primary ffmpeg-skill engine",
-      "status": "installed-verified"
+      "status": "VERIFIED"
     },
     {
       "id": "remotion",
       "repository": "https://github.com/remotion-dev/remotion",
       "version_or_tag": "v4.0.551",
       "pinned_commit": "455b9cc2ed933e8acc85f79c02adf0abcd83dd67",
-      "license": "Remotion License (Free for individuals/<=3 employees/non-profits/eval; Company License for >3 employees)",
+      "license": "Remotion License (Free <=3 employees/individuals/non-profit/eval; Company License >3)",
       "paid_api_required": false,
       "compute_tier": "cpu-ok",
-      "role": "Programmatic React/TypeScript video rendering engine (kinetic typography, parameterized Reels/Shorts templates, captions)",
+      "phase": 3,
       "skill_path": ".agents/skills/remotion-video-engine",
-      "upstream_skills_integrated": [
-        "remotion-best-practices",
-        "remotion-captions",
-        "remotion-create",
-        "remotion-render"
-      ],
       "cli_adapter": "engines/remotion/",
-      "smoke_test": "PASS (2.000s 1080x1920 30fps h264/yuv420p, 60 frames, 314011 bytes, --gl=swangle --concurrency=2)",
-      "status": "installed-verified"
+      "extra_packages": {
+        "@remotion/shapes": "4.0.551",
+        "@remotion/lottie": "4.0.551",
+        "lottie-web": "5.13.0",
+        "gsap": "3.15.1"
+      },
+      "status": "VERIFIED"
     },
     {
       "id": "hyperframes",
@@ -93,16 +85,13 @@
       "license": "Apache-2.0",
       "paid_api_required": false,
       "compute_tier": "cpu-ok",
-      "role": "HTML/CSS/JS headless-Chromium video rendering engine (web-native motion graphics, UI animations, slideshows)",
+      "phase": 3,
       "skill_path": ".agents/skills/hyperframes-video-engine",
-      "upstream_skills_integrated": [
-        "hyperframes",
-        "hyperframes-cli"
-      ],
       "cli_adapter": "engines/hyperframes/",
-      "doctor_summary": "Required checks passed (2 optional local fallbacks not installed: Kokoro TTS, MusicGen)",
-      "smoke_test": "PASS (2.000s 1080x1920 30fps h264/yuv420p, 60 frames, 570282 bytes, rendered in 7.9s, --no-browser-gpu --workers 2)",
-      "status": "installed-verified"
+      "extra_packages": {
+        "gsap": "3.15.1"
+      },
+      "status": "VERIFIED"
     },
     {
       "id": "ghost-editor",
@@ -111,17 +100,12 @@
       "pinned_commit": "daff16f62155f4d21877700dcc69c5b0bfb5a48f",
       "license": "MIT",
       "paid_api_required": false,
-      "optional_api_keys_disabled": [
-        "GEMINI_API_KEY",
-        "ELEVENLABS_API_KEY",
-        "ZERNIO (excluded)"
-      ],
+      "optional_api_keys_disabled": ["GEMINI_API_KEY", "ELEVENLABS_API_KEY", "ZERNIO (excluded)"],
       "compute_tier": "cpu-ok",
-      "role": "Intelligent talking-head reel editor (20 recipes, 7 presets, best-take selection, pause cuts, SFX/LUT library, QA scripts)",
+      "phase": 4,
       "skill_path": ".agents/skills/ghost-intelligent-editor",
       "cli_adapter": "engines/ghost-editor/",
-      "smoke_test": "PASS (63 Python scripts compile clean, 20 recipes & 7 presets valid, autocut.py exit 0)",
-      "status": "installed-verified"
+      "status": "VERIFIED"
     },
     {
       "id": "claude-shorts",
@@ -131,12 +115,70 @@
       "license": "MIT",
       "paid_api_required": false,
       "compute_tier": "cpu-ok",
-      "role": "Long-form to short-form vertical clipping, segment scoring, audio-aware boundary snapping, Remotion Bold/Bounce/Clean captions",
+      "phase": 4,
       "skill_path": ".agents/skills/intelligent-shorts-editor",
       "cli_adapter": "engines/claude-shorts/",
       "whisper_adapter": "scripts/whisper_to_shorts_json.py",
-      "smoke_test": "PASS (faster-whisper 1.2.1 CPU int8 + av 15.1.0, snap_boundaries.py, 2.048s 1080x1920 30fps Remotion BoldCaptions render visually verified)",
-      "status": "installed-verified"
+      "status": "VERIFIED"
+    },
+    {
+      "id": "iart-motion-skills",
+      "repository": "https://github.com/iart-ai/motion-skills",
+      "version_or_tag": "master",
+      "pinned_commit": "eaa73411fc299ef205c89ada88f0d74f018378d1",
+      "license": "MIT",
+      "paid_api_required": false,
+      "optional_api_keys_disabled": ["ELEVENLABS_API_KEY (talking-head-b-roll/scripts/transcribe.mjs)"],
+      "compute_tier": "cpu-ok",
+      "phase": 5,
+      "skills_discovered": 10,
+      "skills_integrated": 9,
+      "duplicates_avoided": ["remotion-video"],
+      "status": "VERIFIED"
+    },
+    {
+      "id": "barty-motion-graphics",
+      "repository": "https://github.com/Barty-Bart/motion-graphics",
+      "version_or_tag": "main",
+      "pinned_commit": "3d83d987d658601d8a1269eb691622bdcd427335",
+      "license": "MIT (SFX: CC0 1.0 Freesound; Geist fonts: SIL OFL 1.1; Lucide icons: ISC)",
+      "paid_api_required": false,
+      "compute_tier": "cpu-ok",
+      "phase": 5,
+      "skills_discovered": 6,
+      "skills_integrated": 5,
+      "skills_deferred": ["object-separation (SAM 2 segmentation model deferred to later phase)"],
+      "bundled_cc0_sfx_count": 109,
+      "sfx_mixer_cli": "scripts/sync_sfx_cues.py",
+      "status": "PARTIALLY COMPATIBLE"
+    },
+    {
+      "id": "mattypark-motion-graphics-skill",
+      "repository": "https://github.com/mattypark/Motion-graphics-skill",
+      "version_or_tag": "main",
+      "pinned_commit": "5db5896235cb2894dab70a94e89d004dfc28d444",
+      "license": "NONE (no LICENSE file or redistribution grant found)",
+      "paid_api_required": false,
+      "optional_api_keys_noted": ["ELEVENLABS_API_KEY", "PIXABAY_API_KEY", "FREESOUND_API_KEY", "PEXELS_API_KEY", "FIRECRAWL_API_KEY"],
+      "compute_tier": "cpu-ok",
+      "phase": 5,
+      "files_copied": false,
+      "status": "BLOCKED"
+    }
+  ],
+  "supplemental_repositories": [
+    {
+      "id": "remotion-dev-skills",
+      "repository": "https://github.com/remotion-dev/skills",
+      "version_or_tag": "4.0.551",
+      "pinned_commit": "2d814248b8204fd4ee081ec67a8d334f020a3b88",
+      "license": "Mirrors remotion-dev/remotion (Remotion License)",
+      "note": "No standalone LICENSE file in skills repo root; matches Phase 3 remotion-dev/remotion/packages/skills.",
+      "skills_discovered": 14,
+      "already_installed_phase3": ["remotion-best-practices", "remotion-captions", "remotion-create", "remotion-render"],
+      "newly_installed_phase5": ["remotion-markup", "remotion-elements", "remotion-multimedia"],
+      "skipped_irrelevant_or_redundant": ["remotion-docs", "remotion-interactivity", "remotion-license", "remotion-maps", "remotion-saas", "remotion-studio", "remotion-upgrade"],
+      "status": "VERIFIED"
     }
   ]
 }

@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "phase": "5.0-advanced-motion-graphics",
+  "total_active_skills": 42,
+  "invalid_frontmatters": 0,
+  "groups": {
+    "phase2_core_editing": [
+      "media-acquisition",
+      "multilingual-transcription",
+      "ffmpeg-skill",
+      "ffmpeg-usage",
+      "core-video-editor"
+    ],
+    "phase3_rendering_engines": [
+      "remotion-video-engine",
+      "remotion-best-practices",
+      "remotion-captions",
+      "remotion-create",
+      "remotion-render",
+      "hyperframes-video-engine",
+      "hyperframes",
+      "hyperframes-cli",
+      "video-rendering-router"
+    ],
+    "phase4_intelligent_editing": [
+      "ghost-intelligent-editor",
+      "intelligent-shorts-editor",
+      "intelligent-video-director"
+    ],
+    "phase5_iart_motion_skills_mit": [
+      "animated-infographic",
+      "animation-principles",
+      "chart-animation",
+      "explainer-video",
+      "javascript-animation",
+      "lower-thirds",
+      "motion-art-direction",
+      "repo-launch-video",
+      "talking-head-b-roll"
+    ],
+    "phase5_barty_motion_graphics_mit": [
+      "explainer-default",
+      "explainer-engaging",
+      "explainer-high-energy",
+      "motion-broll",
+      "sound-effects"
+    ],
+    "phase5_remotion_skills_supplement": [
+      "remotion-markup",
+      "remotion-elements",
+      "remotion-multimedia"
+    ],
+    "phase5_custom_antigravity_skills": [
+      "advanced-motion-director",
+      "kinetic-typography-engine",
+      "speech-synchronized-motion",
+      "spatial-motion-compositor",
+      "animated-ui-graphics",
+      "professional-animation-timing",
+      "intelligent-sound-design",
+      "motion-graphics-quality-control"
+    ]
+  },
+  "duplicates_avoided": [
+    "iart-ai/motion-skills: remotion-video (covered by remotion-video-engine & remotion-best-practices)",
+    "remotion-dev/skills: remotion-best-practices, remotion-captions, remotion-create, remotion-render (already integrated in Phase 3)"
+  ],
+  "deferred_or_blocked": [
+    {
+      "name": "Barty-Bart/motion-graphics: object-separation",
+      "status": "PARTIALLY COMPATIBLE",
+      "reason": "Requires SAM 2 segmentation model (156-898 MB, ~5s/frame on CPU); deferred beyond Phase 5"
+    },
+    {
+      "name": "mattypark/Motion-graphics-skill: motion-video-director",
+      "status": "BLOCKED",
+      "reason": "Missing LICENSE file and redistribution grant; zero upstream files copied"
+    }
+  ]
+}

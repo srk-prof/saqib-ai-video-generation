@@ -9,6 +9,7 @@
     "render:smoke": "hyperframes render smoke -o ../../exports/smoke_hyperframes_2s_1080x1920_30fps.mp4 --fps 30 --workers 2 --no-browser-gpu"
   },
   "dependencies": {
+    "gsap": "3.15.1",
     "hyperframes": "0.10.69"
   }
 }
