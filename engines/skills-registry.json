@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "phase": "8.0-spatial-talking-head-engine",
-  "total_active_skills": 95,
+  "phase": "9.0-final-master-integration",
+  "total_active_skills": 96,
   "invalid_frontmatters": 0,
   "groups": {
     "phase2_core_editing": [
@@ -122,6 +122,9 @@
       "speech-synchronized-animation",
       "spatial-sound-design",
       "spatial-video-quality-control"
+    ],
+    "phase9_master_orchestration": [
+      "saqib-master-video-director"
     ]
   },
   "duplicates_avoided": [

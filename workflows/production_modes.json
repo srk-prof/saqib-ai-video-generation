@@ -1,0 +1,146 @@
+{
+  "schema_version": "1.0",
+  "system": "SAQIB AI VIDEO GENERATION 1.0",
+  "modes": [
+    {
+      "id": "MODE_01_INTELLIGENT_TALKING_HEAD",
+      "label": "MODE 01 — Intelligent Talking Head",
+      "status": "VERIFIED_COMPONENTS",
+      "compute_tier": "cpu-ok",
+      "primary_engines": ["ffmpeg-skill", "openai-whisper", "ghost-editor", "claude-shorts"],
+      "primary_skills": ["ghost-intelligent-editor", "multilingual-transcription", "ffmpeg-skill", "intelligent-sound-design"],
+      "capabilities": [
+        "Silence removal",
+        "Jump cuts",
+        "Speech synchronization",
+        "Animated captions",
+        "B-roll insertion",
+        "Dynamic reframing",
+        "Audio enhancement (-14 LUFS)"
+      ]
+    },
+    {
+      "id": "MODE_02_SPATIAL_3D_TALKING_HEAD",
+      "label": "MODE 02 — Advanced 3D Spatial Talking Head",
+      "status": "VERIFIED_COMPONENTS",
+      "compute_tier": "cpu-ok-software-webgl",
+      "primary_engines": ["mediapipe", "opencv-python-headless", "rembg", "onnxruntime", "remotion", "three-js", "ffmpeg-skill"],
+      "primary_skills": ["spatial-talking-head-director", "presenter-segmentation", "temporal-mask-stabilization", "face-body-tracking", "spatial-scene-compositor", "spatial-3d-motion-director", "speech-to-visual-mapping", "spatial-sound-design", "spatial-video-quality-control"],
+      "capabilities": [
+        "Presenter segmentation",
+        "Background removal",
+        "Face & body tracking",
+        "9-layer spatial compositing",
+        "Floating 3D objects & rotating carousels",
+        "Animated device mockups",
+        "Foreground/background occlusion",
+        "Speech-synchronized animations & spatial typography",
+        "Dynamic presenter positioning",
+        "Sound design & QC"
+      ]
+    },
+    {
+      "id": "MODE_03_FACELESS_EDUCATIONAL",
+      "label": "MODE 03 — Faceless Educational Video",
+      "status": "VERIFIED_COMPONENTS",
+      "compute_tier": "cpu-ok",
+      "primary_engines": ["remotion", "hyperframes", "openai-whisper", "ffmpeg-skill"],
+      "primary_skills": ["explainer-video", "animated-infographic", "kinetic-typography-engine", "intelligent-sound-design"],
+      "capabilities": [
+        "Script-driven visual planning",
+        "Animated illustrations",
+        "Infographics & data counters",
+        "Motion graphics",
+        "Narration integration",
+        "Kinetic typography",
+        "Educational storytelling"
+      ]
+    },
+    {
+      "id": "MODE_04_AI_TOOL_EXPLAINER",
+      "label": "MODE 04 — AI Tool and Software Explainer",
+      "status": "VERIFIED_COMPONENTS",
+      "compute_tier": "cpu-ok",
+      "primary_engines": ["remotion", "hyperframes", "ffmpeg-skill"],
+      "primary_skills": ["explainer-default", "animated-ui-graphics", "lower-thirds", "motion-graphics-quality-control"],
+      "capabilities": [
+        "Screen recording enhancement",
+        "Animated browser windows",
+        "Floating UI elements",
+        "Cursor animation",
+        "Software mockups",
+        "Highlight boxes & step-by-step explanations"
+      ]
+    },
+    {
+      "id": "MODE_05_ADVANCED_MOTION_GRAPHICS",
+      "label": "MODE 05 — Advanced Motion Graphics",
+      "status": "VERIFIED_COMPONENTS",
+      "compute_tier": "cpu-ok",
+      "primary_engines": ["remotion", "hyperframes", "ffmpeg-skill"],
+      "primary_skills": ["advanced-motion-director", "kinetic-typography-engine", "chart-animation", "professional-animation-timing", "motion-art-direction"],
+      "capabilities": [
+        "Kinetic typography",
+        "Animated charts",
+        "Infographics",
+        "Spatial graphics & perspective animations",
+        "Spring animations",
+        "Motion backgrounds & transitions"
+      ]
+    },
+    {
+      "id": "MODE_06_3D_ANIMATION",
+      "label": "MODE 06 — 3D Animation",
+      "status": "VERIFIED_COMPONENTS",
+      "compute_tier": "cpu-ok-software-webgl",
+      "primary_engines": ["three-js", "react-three-fiber", "drei", "remotion", "ffmpeg-skill"],
+      "primary_skills": ["threejs-scene-director", "cinematic-3d-camera", "threejs-lighting-materials", "3d-device-mockups", "threejs-video-textures", "remotion-three-renderer", "3d-visual-quality-control"],
+      "capabilities": [
+        "Three.js scenes (WebGL2 SwiftShader)",
+        "Deterministic virtual cameras",
+        "Lighting & PBR materials",
+        "3D device mockups & text",
+        "Object animation & video textures"
+      ]
+    },
+    {
+      "id": "MODE_07_LONG_TO_SHORT",
+      "label": "MODE 07 — Long-Form to Short-Form",
+      "status": "VERIFIED_COMPONENTS",
+      "compute_tier": "cpu-ok",
+      "primary_engines": ["claude-shorts", "openai-whisper", "ffmpeg-skill"],
+      "primary_skills": ["intelligent-shorts-editor", "multilingual-transcription", "ffmpeg-skill"],
+      "capabilities": [
+        "Transcript analysis",
+        "Segment selection & clip scoring",
+        "Vertical 9:16 reframing",
+        "Animated captions",
+        "Short-form export"
+      ]
+    },
+    {
+      "id": "MODE_08_REFERENCE_BASED_EDITING",
+      "label": "MODE 08 — Reference-Based Editing",
+      "status": "NOT IMPLEMENTED",
+      "compute_tier": "cpu-ok",
+      "primary_engines": ["yt-dlp", "ffmpeg-skill", "openai-whisper"],
+      "primary_skills": ["media-acquisition"],
+      "capabilities": [
+        "Prepared workflow placeholder only — no reference video analysis, download, or style training executed."
+      ],
+      "limitation": "Reference-video style analysis pipeline is intentionally deferred; only authorized acquisition (yt-dlp) and transcription exist."
+    },
+    {
+      "id": "MODE_09_GENERATIVE_MOTION_TRANSFER",
+      "label": "MODE 09 — Generative Video and Motion Transfer",
+      "status": "GPU EXECUTION BLOCKED",
+      "compute_tier": "gpu-required",
+      "primary_engines": ["motionclone"],
+      "primary_skills": ["motionclone-generation-director", "advanced-motion-router"],
+      "capabilities": [
+        "Reference-based diffusion motion transfer (prepared isolated GPU spec only)"
+      ],
+      "limitation": "GPU EXECUTION BLOCKED: no NVIDIA CUDA GPU in cloud VM, Python 3.12 vs pinned 3.11.3, and upstream LPengYang/MotionClone lacks a LICENSE file. Never substitute keyframe animation as generative inference without explicit disclosure."
+    }
+  ]
+}

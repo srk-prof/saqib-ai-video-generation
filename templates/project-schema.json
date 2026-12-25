@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SAQIB AI VIDEO GENERATION 1.0 — Standard Video Project Schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "project_name",
+    "video_objective",
+    "production_mode",
+    "input_assets",
+    "script",
+    "transcript",
+    "scene_timeline",
+    "word_level_timestamps",
+    "graphic_components",
+    "presenter_masks",
+    "tracking_data",
+    "animation_parameters",
+    "camera_parameters",
+    "audio_cues",
+    "rendering_configuration",
+    "output_specifications",
+    "quality_control_results",
+    "checkpoints"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "project_name": { "type": "string" },
+    "video_objective": { "type": "string" },
+    "language": { "type": "string", "default": "auto" },
+    "production_mode": {
+      "type": "string",
+      "enum": [
+        "MODE_01_INTELLIGENT_TALKING_HEAD",
+        "MODE_02_SPATIAL_3D_TALKING_HEAD",
+        "MODE_03_FACELESS_EDUCATIONAL",
+        "MODE_04_AI_TOOL_EXPLAINER",
+        "MODE_05_ADVANCED_MOTION_GRAPHICS",
+        "MODE_06_3D_ANIMATION",
+        "MODE_07_LONG_TO_SHORT",
+        "MODE_08_REFERENCE_BASED_EDITING",
+        "MODE_09_GENERATIVE_MOTION_TRANSFER"
+      ]
+    },
+    "creative_direction": { "type": "object" },
+    "input_assets": { "type": "object" },
+    "script": { "type": "string" },
+    "transcript": { "type": "object" },
+    "scene_timeline": { "type": "array", "items": { "type": "object" } },
+    "word_level_timestamps": { "type": "array", "items": { "type": "object" } },
+    "graphic_components": { "type": "array", "items": { "type": "object" } },
+    "presenter_masks": { "type": "object" },
+    "tracking_data": { "type": "object" },
+    "animation_parameters": { "type": "object" },
+    "camera_parameters": { "type": "object" },
+    "audio_cues": { "type": "array", "items": { "type": "object" } },
+    "rendering_configuration": { "type": "object" },
+    "output_specifications": { "type": "object" },
+    "quality_control_results": { "type": "object" },
+    "checkpoints": { "type": "object" }
+  }
+}

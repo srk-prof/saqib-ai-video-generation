@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
   "system": "SAQIB AI VIDEO GENERATION",
-  "phase": "8.0-spatial-talking-head-engine",
+  "phase": "9.0-final-master-integration",
   "planned_external_repositories": 15,
   "verified_external_repositories": 14,
   "blocked_external_repositories": 2,
-  "note": "Updated Phase 8: added 4 verified local CPU spatial libraries (mediapipe 1.5.0, opencv-python-headless 5.1.0.95, rembg[cpu] 2.0.98, onnxruntime 1.32.0). Original 15 tracked repos unchanged (14 VERIFIED, 1 PARTIALLY COMPATIBLE, 1 BLOCKED); Phase 7 adds motionclone (GPU EXECUTION BLOCKED) and awesome-claude-video-skills (REGISTERED).",
+  "note": "Phase 9 Final Master Integration complete: unified 9-mode orchestrator, standard project JSON schema & scene checkpoints, natural-language EN/HI/Hinglish routing, unified final QC CLI, and 96 validated skills. Hardware-honest: MotionClone GPU EXECUTION BLOCKED, mattypark BLOCKED, MODE 08 NOT IMPLEMENTED.",
   "engines": [
     {
       "id": "yt-dlp",
@@ -368,5 +368,12 @@
       ],
       "status": "VERIFIED"
     }
-  ]
+  ],
+  "master_orchestrator": {
+    "skill": ".agents/skills/saqib-master-video-director/SKILL.md",
+    "router_cli": "scripts/master_director.py",
+    "final_qc_cli": "scripts/final_qc.py",
+    "production_modes": "workflows/production_modes.json",
+    "project_schema": "templates/project-schema.json"
+  }
 }

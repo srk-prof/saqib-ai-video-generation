@@ -1,24 +1,33 @@
 # SAQIB AI VIDEO GENERATION 1.0
 
-An independent AI video creation, motion graphics, 3D animation, and editing system built for personal brand content, AI educational videos, Instagram Reels, and YouTube Shorts.
+A standalone, local-first, CPU-compatible AI video creation, spatial talking-head editing, motion graphics, and 3D rendering system for personal brand content, AI educational videos, Instagram Reels, and YouTube Shorts (`1080×1920`, `9:16`, `30 fps`, H.264/AAC).
 
-## Phase 1 — Foundation Initialization
-
-This repository initializes:
-
-- Reproducible environment setup via [`.agents/environment.json`](.agents/environment.json) and [`scripts/setup.sh`](scripts/setup.sh)
-- Permanent engineering rules and architecture in [`AGENTS.md`](AGENTS.md)
-- Complete modular directory layout (`assets/`, `engines/`, `workflows/`, `templates/`, `scripts/`, `projects/`, `exports/`, `tests/`, `reports/`)
-- End-to-end 10-second vertical motion-graphics verification renderer (`1080×1920`, `9:16`, `30 fps`, H.264 MP4 + AAC audio)
-- Automated FFprobe & motion-delta verification suite in `tests/verify_phase1_video.py`
-- Empty [`engines/registry.json`](engines/registry.json) prepared for future integration of 15 external GitHub repositories (none installed in Phase 1)
+**Status:** Phase 9 Final Master Integration complete — **96 validated Antigravity skills**, **9 production modes** (`MODE 01`–`07` CPU component-verified, `MODE 08` prepared placeholder, `MODE 09` `GPU EXECUTION BLOCKED`). Zero paid APIs required.
 
 ## Quick Start
 
 ```bash
+# Restore reproducible CPU environment (idempotent)
 bash scripts/setup.sh
-python3 scripts/render_phase1_test.py
-python3 tests/verify_phase1_video.py
+
+# Inspect live hardware-checked capabilities
+python3 scripts/master_director.py capabilities
+
+# Route a natural-language request (English, Hindi, or Hinglish)
+python3 scripts/master_director.py route --request "Create a 3D motion graphics talking-head reel"
+
+# Start your first real project
+python3 scripts/master_director.py init --name my_first_reel --mode MODE_02_SPATIAL_3D_TALKING_HEAD --objective "AI education reel"
+
+# Run unified final QC on an exported MP4
+python3 scripts/final_qc.py --video exports/smoke_phase8_spatial_3s_540x960_30fps.mp4 --width 540 --height 960
 ```
 
-See [`reports/phase1-foundation-report.md`](reports/phase1-foundation-report.md) for verified dependency versions, hardware specs, rendering evidence, and limitations.
+## Documentation
+
+- [`MASTER_SYSTEM.md`](MASTER_SYSTEM.md) — Architecture across Phases 1–9
+- [`USER_GUIDE.md`](USER_GUIDE.md) — Natural-language workflows & first-project instructions
+- [`CAPABILITIES.md`](CAPABILITIES.md) — Honest status matrix across all repos, libraries, and modes
+- [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md) — Known CPU/Linux fixes and advisories
+- [`AGENTS.md`](AGENTS.md) — Permanent rules & governance
+- [`reports/phase-9-final-integration.md`](reports/phase-9-final-integration.md) — Final integration report & evidence

@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "project_name": "untitled_video",
+  "video_objective": "Educational vertical reel",
+  "language": "auto",
+  "production_mode": "MODE_02_SPATIAL_3D_TALKING_HEAD",
+  "creative_direction": {
+    "style_preset": "custom",
+    "palette": {
+      "background": "#07090F",
+      "primary_accent": "#38BDF8",
+      "secondary_accent": "#6366F1",
+      "text": "#F8FAFC"
+    },
+    "font_family": "Inter",
+    "pacing": "balanced",
+    "hook_strategy": "pattern_interrupt",
+    "cta": "Follow for more AI insights"
+  },
+  "input_assets": {
+    "raw_video": null,
+    "screen_recording": null,
+    "audio_voiceover": null,
+    "music_track": null,
+    "images": []
+  },
+  "script": "",
+  "transcript": { "language": "auto", "segments": [] },
+  "scene_timeline": [],
+  "word_level_timestamps": [],
+  "graphic_components": [],
+  "presenter_masks": { "engine": "mediapipe", "stabilized": true, "path": null },
+  "tracking_data": { "path": null, "loaded_models": [] },
+  "animation_parameters": { "spring_damping": 16, "spring_stiffness": 110, "default_transition": "parallax_push" },
+  "camera_parameters": { "mode": "orbit", "fov": 44, "orbit_radius": 6.2 },
+  "audio_cues": [],
+  "rendering_configuration": {
+    "profile": "preview",
+    "engines_selected": [],
+    "concurrency": 1,
+    "webgl_backend": "swangle",
+    "cache_dir": "cache/intermediates"
+  },
+  "output_specifications": {
+    "width": 1080,
+    "height": 1920,
+    "aspect_ratio": "9:16",
+    "fps": 30,
+    "video_codec": "libx264",
+    "pixel_format": "yuv420p",
+    "crf": 19,
+    "preset": "medium",
+    "audio_codec": "aac",
+    "audio_sample_rate": 48000,
+    "audio_channels": 2,
+    "audio_bitrate": "192k",
+    "faststart": true,
+    "output_path": "exports/untitled_video_1080x1920_30fps.mp4"
+  },
+  "quality_control_results": { "automated": null, "subjective_review_pending": true },
+  "checkpoints": { "last_completed_stage": "init", "scene_status": {} }
+}
