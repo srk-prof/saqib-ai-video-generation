@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
   "system": "SAQIB AI VIDEO GENERATION",
-  "phase": "7.0-advanced-ai-skills",
+  "phase": "8.0-spatial-talking-head-engine",
   "planned_external_repositories": 15,
   "verified_external_repositories": 14,
   "blocked_external_repositories": 2,
-  "note": "Updated Phase 7: added motionclone (INTEGRATION PREPARED — GPU EXECUTION BLOCKED) and awesome-claude-video-skills (REGISTERED, 746-entry CC0 catalog). No unlicensed source files vendored; no GPU deps installed into CPU workspace.",
+  "note": "Updated Phase 8: added 4 verified local CPU spatial libraries (mediapipe 1.5.0, opencv-python-headless 5.1.0.95, rembg[cpu] 2.0.98, onnxruntime 1.32.0). Original 15 tracked repos unchanged (14 VERIFIED, 1 PARTIALLY COMPATIBLE, 1 BLOCKED); Phase 7 adds motionclone (GPU EXECUTION BLOCKED) and awesome-claude-video-skills (REGISTERED).",
   "engines": [
     {
       "id": "yt-dlp",
@@ -330,5 +330,43 @@
     "partially_compatible": 1,
     "blocked_replaced_or_excluded": 1,
     "note": "barty-motion-graphics is PARTIALLY COMPATIBLE (object-separation deferred to Phase 8); mattypark-motion-graphics-skill is BLOCKED (missing LICENSE)."
-  }
+  },
+  "phase8_spatial_libraries": [
+    {
+      "id": "mediapipe",
+      "repository": "https://github.com/google-ai-edge/mediapipe",
+      "version": "1.5.0",
+      "license": "Apache-2.0",
+      "compute_tier": "cpu-ok",
+      "install_note": "Installed with --no-deps to keep opencv-python-headless without opencv-contrib-python conflict",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "opencv-python-headless",
+      "repository": "https://github.com/opencv/opencv",
+      "version": "5.1.0.95",
+      "license": "Apache-2.0",
+      "compute_tier": "cpu-ok",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "rembg",
+      "repository": "https://github.com/danielgatis/rembg",
+      "version": "2.0.98",
+      "license": "MIT (u2netp model Apache-2.0)",
+      "compute_tier": "cpu-ok",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "onnxruntime",
+      "repository": "https://github.com/microsoft/onnxruntime",
+      "version": "1.32.0",
+      "license": "MIT",
+      "compute_tier": "cpu-ok",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "status": "VERIFIED"
+    }
+  ]
 }

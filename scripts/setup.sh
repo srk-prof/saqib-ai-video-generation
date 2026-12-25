@@ -50,14 +50,21 @@ if ! python3 -c "import torch" >/dev/null 2>&1; then
   fi
 fi
 
-# Install Python core + Phase 2 dependencies (idempotent)
+# Install Python core + Phase 2 & Phase 8 CPU dependencies (idempotent)
 python3 -m pip install --quiet --no-input -r requirements.txt
+# Install mediapipe without pulling conflicting opencv-contrib-python
+if ! python3 -c "import mediapipe as mp; assert mp.__version__ == '1.5.0'" >/dev/null 2>&1; then
+  python3 -m pip install --quiet --no-input --no-deps mediapipe==1.5.0
+fi
+if [ -f "engines/spatial_talking_head/download_models.py" ]; then
+  python3 engines/spatial_talking_head/download_models.py >/dev/null
+fi
 
 # Verify core binaries & Python stack
 ffmpeg -version | head -n 1
 ffprobe -version | head -n 1
 echo "yt-dlp $(yt-dlp --version)"
-python3 -c "import numpy, PIL, scipy, torch, whisper, faster_whisper, av, cv2; print('Python media stack OK:', numpy.__version__, PIL.__version__, scipy.__version__, torch.__version__, whisper.__version__, faster_whisper.__version__, av.__version__, cv2.__version__)"
+python3 -c "import numpy, PIL, scipy, torch, whisper, faster_whisper, av, cv2, mediapipe, rembg, onnxruntime; print('Python media+spatial stack OK:', numpy.__version__, PIL.__version__, scipy.__version__, torch.__version__, whisper.__version__, faster_whisper.__version__, av.__version__, cv2.__version__, mediapipe.__version__, rembg.__version__, onnxruntime.__version__)"
 
 # Phase 3 & 4 Node.js rendering engines (Remotion, HyperFrames, Claude Shorts Remotion — idempotent)
 if command -v npm >/dev/null 2>&1; then

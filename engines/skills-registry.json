@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "phase": "7.0-advanced-ai-skills",
-  "total_active_skills": 80,
+  "phase": "8.0-spatial-talking-head-engine",
+  "total_active_skills": 95,
   "invalid_frontmatters": 0,
   "groups": {
     "phase2_core_editing": [
@@ -105,6 +105,23 @@
       "motionclone-generation-director",
       "video-skills-discovery",
       "advanced-motion-router"
+    ],
+    "phase8_custom_antigravity_skills": [
+      "spatial-talking-head-director",
+      "presenter-segmentation",
+      "video-mask-refinement",
+      "temporal-mask-stabilization",
+      "face-body-tracking",
+      "presenter-reframing",
+      "alpha-video-compositing",
+      "spatial-scene-compositor",
+      "speech-to-visual-mapping",
+      "semantic-video-timeline",
+      "spatial-3d-motion-director",
+      "intelligent-graphic-placement",
+      "speech-synchronized-animation",
+      "spatial-sound-design",
+      "spatial-video-quality-control"
     ]
   },
   "duplicates_avoided": [

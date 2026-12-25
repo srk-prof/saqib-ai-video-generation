@@ -4,6 +4,7 @@ import {SmokeTest} from './compositions/SmokeTest';
 import {VerticalTemplate} from './compositions/VerticalTemplate';
 import {Phase5SmokeTest} from './compositions/Phase5SmokeTest';
 import {Phase6SmokeTest} from './compositions/Phase6SmokeTest';
+import {Phase8SpatialTalkingHead} from './compositions/Phase8SpatialTalkingHead';
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -31,6 +32,19 @@ export const RemotionRoot: React.FC = () => {
         fps={30}
         width={540}
         height={960}
+      />
+      <Composition
+        id="Phase8SpatialTalkingHead"
+        component={Phase8SpatialTalkingHead}
+        durationInFrames={90}
+        fps={30}
+        width={540}
+        height={960}
+        defaultProps={{
+          headline: 'SPATIAL AI',
+          eyebrow: '9-LAYER ENGINE',
+          presenterLayout: 'center' as const,
+        }}
       />
       <Composition
         id="VerticalTemplate"

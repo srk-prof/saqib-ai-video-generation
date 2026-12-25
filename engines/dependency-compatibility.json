@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "phase": "7.0-advanced-ai-skills",
+  "phase": "8.0-spatial-talking-head-engine",
   "host_profile": {
     "os": "Ubuntu 24.04.5 LTS (x86_64)",
     "cpu_vcpus": 4,
@@ -78,6 +78,19 @@
         "@remotion/three": "4.0.551"
       },
       "notes": "Requires --gl=swangle --concurrency=1 on CPU-only Linux VM. WebGPU and WebXR unavailable without GPU."
+    },
+    {
+      "name": "Spatial Talking Head Engine (MediaPipe Tasks, OpenCV Headless, Rembg CPU, ONNX Runtime)",
+      "phase": 8,
+      "compute_tier": "cpu-ok",
+      "status": "VERIFIED",
+      "key_versions": {
+        "mediapipe": "1.5.0 (--no-deps to avoid opencv-contrib-python conflict)",
+        "opencv-python-headless": "5.1.0.95",
+        "rembg[cpu]": "2.0.98",
+        "onnxruntime": "1.32.0 (CPUExecutionProvider)"
+      },
+      "notes": "5 lightweight MediaPipe Tasks models (~17 MB) + Rembg u2netp (~4.7 MB). SAM 2 / MatAnyone remain deferred GPU-heavy models."
     }
   ],
   "isolated_gpu_blocked_stacks": [
@@ -104,31 +117,46 @@
   "phase8_planned_dependencies_not_installed": [
     {
       "capability": "Human background removal / full-body presenter segmentation",
-      "candidates": ["RobustVideoMatting (RVM)", "MediaPipe Selfie Segmentation", "rembg (IS-Net/U2-Net)", "SAM 2 / MatAnyone (GPU-recommended)"],
+      "candidates": [
+        "RobustVideoMatting (RVM)",
+        "MediaPipe Selfie Segmentation",
+        "rembg (IS-Net/U2-Net)",
+        "SAM 2 / MatAnyone (GPU-recommended)"
+      ],
       "cpu_feasibility": "MediaPipe / lightweight RVM / ONNX CPU feasible for low-res prototyping; SAM 2 / MatAnyone require GPU for practical speed",
       "installed": false,
       "target_phase": 8
     },
     {
       "capability": "Face & body tracking",
-      "candidates": ["MediaPipe Tasks Vision (Face/Pose Landmarker)", "OpenCV Haar/DNN (already have opencv-python-headless 5.1.0)"],
+      "candidates": [
+        "MediaPipe Tasks Vision (Face/Pose Landmarker)",
+        "OpenCV Haar/DNN (already have opencv-python-headless 5.1.0)"
+      ],
       "cpu_feasibility": "cpu-ok",
       "installed": false,
       "target_phase": 8
     },
     {
       "capability": "Alpha-mask compositing & temporal mask consistency",
-      "candidates": ["FFmpeg alphamerge/overlay", "OpenCV temporal smoothing/optical flow", "Remotion PresenterSlot3D occlusion hooks (already scaffolded in Phase 6)"],
+      "candidates": [
+        "FFmpeg alphamerge/overlay",
+        "OpenCV temporal smoothing/optical flow",
+        "Remotion PresenterSlot3D occlusion hooks (already scaffolded in Phase 6)"
+      ],
       "cpu_feasibility": "cpu-ok",
       "installed": false,
       "target_phase": 8
     },
     {
       "capability": "Foreground/background occlusion & automated spatial scene planning",
-      "candidates": ["Phase 5/6 spatial 2.5D & 3D components + Whisper word timestamps + deterministic rule-based scene planner"],
+      "candidates": [
+        "Phase 5/6 spatial 2.5D & 3D components + Whisper word timestamps + deterministic rule-based scene planner"
+      ],
       "cpu_feasibility": "cpu-ok (planner + compositing); ML depth/matting depends on chosen model",
       "installed": false,
       "target_phase": 8
     }
-  ]
+  ],
+  "phase8_installed_summary": "Lightweight CPU segmentation, stabilization, tracking, 9-layer compositing, deterministic speech-to-graphics, sound design, and QC installed. Heavy GPU segmentation models (SAM 2, MatAnyone) remain uninstalled."
 }

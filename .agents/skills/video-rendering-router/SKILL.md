@@ -23,16 +23,18 @@ Routes every video task to the **single most appropriate local CPU-compatible en
 | Genuine 3D scenes, orbiting cameras, 3D device mockups, curved 3D carousels, PBR lighting/shadows, video textures | **Three.js + Remotion** | [`threejs-scene-director`](../threejs-scene-director/SKILL.md) / [`remotion-three-renderer`](../remotion-three-renderer/SKILL.md) | Real WebGL2 `ThreeCanvas` (`--gl=swangle` on CPU); never fake 3D with flat CSS when 3D is requested |
 | Full raw-footage edit + custom motion-graphics intro/overlay | **Hybrid (only when required):** Render graphic layer in Remotion/Three.js **or** HyperFrames → assemble/grade/loudnorm/export in FFmpeg | Selected renderer + `ffmpeg-skill` | Only combine when real camera footage must be edited around generated motion graphics |
 | Reference-based generative AI motion transfer (diffusion T2V/I2V) | **MotionClone (`GPU EXECUTION BLOCKED` on CPU-only VM)** | [`motionclone-generation-director`](../motionclone-generation-director/SKILL.md) / [`advanced-motion-router`](../advanced-motion-router/SKILL.md) | Hardware-gated via `check_compatibility.py`; never auto-selected on CPU and never faked with keyframes |
+| Talking-head video with presenter segmentation, tracking, text-behind-presenter, and 9-layer 2D/3D occlusion | **Spatial Talking Head Engine (MediaPipe + Rembg + Remotion + Three.js + FFmpeg)** | [`spatial-talking-head-director`](../spatial-talking-head-director/SKILL.md) | CPU-compatible local segmentation (`selfie_segmenter.tflite` / `u2netp`) + dual transparent `ThreeCanvas` (`--gl=swangle`) |
 
 ## Decision Shortcut
 
 1. **Editing existing footage or audio only?** → Use **FFmpeg** (`ffmpeg-skill`). Stop.
-2. **Generative diffusion motion transfer (MotionClone)?** → Defer to [`advanced-motion-router`](../advanced-motion-router/SKILL.md) and run `python3 engines/motionclone/check_compatibility.py`; block on CPU-only hosts.
-3. **Genuine 3D scenes, cameras, mockups, lighting, or shaders?** → Use **Three.js + `@remotion/three`** (`threejs-scene-director`).
-4. **Building reusable React/TypeScript parameterized motion templates or `@remotion/captions`?** → Use **Remotion** (`remotion-video-engine`).
-5. **Building HTML/CSS/SVG/Canvas animations or web-native layouts?** → Use **HyperFrames** (`hyperframes-video-engine`).
-6. **Searching for additional skills or Phase 8 candidates?** → Use [`video-skills-discovery`](../video-skills-discovery/SKILL.md).
-7. **Always finish** with FFprobe verification (`probe.py` / `ffprobe`) and frame visual inspection (`look.py` / `ffmpeg` snapshot).
+2. **Spatial talking-head edit with background removal, tracking & occlusion?** → Use [`spatial-talking-head-director`](../spatial-talking-head-director/SKILL.md).
+3. **Generative diffusion motion transfer (MotionClone)?** → Defer to [`advanced-motion-router`](../advanced-motion-router/SKILL.md) and run `python3 engines/motionclone/check_compatibility.py`; block on CPU-only hosts.
+4. **Genuine 3D scenes, cameras, mockups, lighting, or shaders?** → Use **Three.js + `@remotion/three`** (`threejs-scene-director`).
+5. **Building reusable React/TypeScript parameterized motion templates or `@remotion/captions`?** → Use **Remotion** (`remotion-video-engine`).
+6. **Building HTML/CSS/SVG/Canvas animations or web-native layouts?** → Use **HyperFrames** (`hyperframes-video-engine`).
+7. **Searching for additional skills or candidates?** → Use [`video-skills-discovery`](../video-skills-discovery/SKILL.md).
+8. **Always finish** with FFprobe verification (`probe.py` / `ffprobe`) and frame visual inspection (`look.py` / `ffmpeg` snapshot).
 
 ## Permanent Guardrails
 

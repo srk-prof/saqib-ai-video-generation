@@ -5,4 +5,9 @@ yt-dlp==2026.12.12
 openai-whisper @ git+https://github.com/openai/whisper.git@86098128c0b4f24f0e2aa2994de830614b474227
 faster-whisper>=1.0.0
 av>=12,<16
-opencv-python-headless>=4.8.0
+opencv-python-headless==5.1.0.95
+onnxruntime==1.32.0
+rembg[cpu]==2.0.98
+sounddevice~=0.5
+matplotlib==3.11.2
+# mediapipe==1.5.0 is installed with --no-deps in scripts/setup.sh to avoid conflicting opencv-contrib-python

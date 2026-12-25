@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0",
+  "phase": "8.0-spatial-talking-head-engine",
+  "models_dir": "engines/spatial_talking_head/models",
+  "storage_policy": "Models are downloaded locally at runtime/setup and gitignored. Never commit large weights.",
+  "models": [
+    {
+      "id": "mediapipe_selfie_segmenter",
+      "engine": "mediapipe",
+      "task": "segmentation",
+      "filename": "selfie_segmenter.tflite",
+      "url": "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite",
+      "license": "Apache-2.0 (Google MediaPipe Models)",
+      "approx_size_mb": 0.25,
+      "compute_tier": "cpu-ok",
+      "sha256": "191ac9529ae506ee0beefa6b2c945a172dab9d07d1e802a290a4e4038226658b",
+      "required": true
+    },
+    {
+      "id": "mediapipe_selfie_multiclass",
+      "engine": "mediapipe",
+      "task": "multiclass_segmentation",
+      "filename": "selfie_multiclass_256x256.tflite",
+      "url": "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_multiclass_256x256/float32/latest/selfie_multiclass_256x256.tflite",
+      "license": "Apache-2.0 (Google MediaPipe Models)",
+      "approx_size_mb": 16.0,
+      "compute_tier": "cpu-ok",
+      "sha256": null,
+      "required": false
+    },
+    {
+      "id": "mediapipe_face_detector",
+      "engine": "mediapipe",
+      "task": "face_detection",
+      "filename": "blaze_face_short_range.tflite",
+      "url": "https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/latest/blaze_face_short_range.tflite",
+      "license": "Apache-2.0 (Google MediaPipe Models)",
+      "approx_size_mb": 0.23,
+      "compute_tier": "cpu-ok",
+      "sha256": "b4578f35940bf5a1a655214a1cce5cab13eba73c1297cd78e1a04c2380b0152f",
+      "required": true
+    },
+    {
+      "id": "mediapipe_face_landmarker",
+      "engine": "mediapipe",
+      "task": "face_landmarks",
+      "filename": "face_landmarker.task",
+      "url": "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/latest/face_landmarker.task",
+      "license": "Apache-2.0 (Google MediaPipe Models)",
+      "approx_size_mb": 3.7,
+      "compute_tier": "cpu-ok",
+      "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff",
+      "required": true
+    },
+    {
+      "id": "mediapipe_pose_landmarker_lite",
+      "engine": "mediapipe",
+      "task": "pose_landmarks",
+      "filename": "pose_landmarker_lite.task",
+      "url": "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/latest/pose_landmarker_lite.task",
+      "license": "Apache-2.0 (Google MediaPipe Models)",
+      "approx_size_mb": 5.5,
+      "compute_tier": "cpu-ok",
+      "sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+      "required": true
+    },
+    {
+      "id": "mediapipe_hand_landmarker",
+      "engine": "mediapipe",
+      "task": "hand_landmarks",
+      "filename": "hand_landmarker.task",
+      "url": "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/latest/hand_landmarker.task",
+      "license": "Apache-2.0 (Google MediaPipe Models)",
+      "approx_size_mb": 7.5,
+      "compute_tier": "cpu-ok",
+      "sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+      "required": true
+    }
+  ],
+  "rembg_models": [
+    {
+      "id": "u2netp",
+      "engine": "rembg",
+      "license": "Apache-2.0 (U^2-Net)",
+      "approx_size_mb": 4.7,
+      "provider": "CPUExecutionProvider",
+      "default": true,
+      "note": "Ultra-lightweight CPU model; downloaded on demand into ~/.u2net/ by rembg."
+    },
+    {
+      "id": "u2net_human_seg",
+      "engine": "rembg",
+      "license": "Apache-2.0 (U^2-Net)",
+      "approx_size_mb": 176.0,
+      "provider": "CPUExecutionProvider",
+      "default": false,
+      "note": "Optional higher-accuracy human segmentation model (NOT auto-downloaded in CPU setup to keep footprint small)."
+    }
+  ]
+}

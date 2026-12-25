@@ -32,6 +32,8 @@ reports/phase3_frames/
 reports/phase4_frames/
 reports/phase5_frames/
 reports/phase6_frames/
+reports/phase8_frames/
+engines/spatial_talking_head/models/
 engines/hyperframes/smoke/.hyperframes/
 engines/remotion/.remotion/
 engines/claude-shorts/remotion/.remotion/
@@ -42,6 +44,9 @@ engines/claude-shorts/remotion/.remotion/
 *.bin
 *.safetensors
 *.gguf
+*.tflite
+*.task
+*.onnx
 assets/reference-videos/*
 !assets/reference-videos/.gitkeep
 assets/raw-footage/*

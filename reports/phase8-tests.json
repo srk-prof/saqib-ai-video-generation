@@ -1,0 +1,273 @@
+{
+  "suite": "phase8_spatial_talking_head_smoke_tests",
+  "overall_pass": true,
+  "passed_count": 12,
+  "total_tests": 12,
+  "peak_rss_mb": 876.0,
+  "test_asset": "tests/fixtures/synthetic_presenter.jpg (synthetic AI-generated studio portrait)",
+  "results": [
+    {
+      "id": "TEST 01",
+      "name": "MediaPipe model initialization",
+      "passed": true,
+      "status": "VERIFIED",
+      "evidence": {
+        "loaded_tracker_models": [
+          "face_detector",
+          "face_landmarker",
+          "pose_landmarker_lite",
+          "hand_landmarker"
+        ],
+        "segmenter_loaded": true
+      }
+    },
+    {
+      "id": "TEST 02",
+      "name": "OpenCV frame processing & optical flow",
+      "passed": true,
+      "status": "VERIFIED",
+      "evidence": {
+        "cv2_version": "5.1.0",
+        "frame_shape": [
+          960,
+          540,
+          3
+        ],
+        "flow_shape": [
+          480,
+          270,
+          2
+        ],
+        "max_flow_px": 2.016
+      }
+    },
+    {
+      "id": "TEST 03",
+      "name": "ONNX Runtime CPU inference",
+      "passed": true,
+      "status": "VERIFIED",
+      "evidence": {
+        "onnxruntime_version": "1.32.0",
+        "providers": [
+          "AzureExecutionProvider",
+          "CPUExecutionProvider"
+        ],
+        "session_active": true,
+        "inference_ms": 1473.97
+      }
+    },
+    {
+      "id": "TEST 04",
+      "name": "Rembg background removal (u2netp CPU)",
+      "passed": true,
+      "status": "VERIFIED",
+      "evidence": {
+        "model": "u2netp",
+        "foreground_coverage": 0.5254,
+        "perf": {
+          "engine": "rembg",
+          "frames": 1,
+          "mean_ms": 1302.74,
+          "fps_estimate": 0.77,
+          "peak_rss_mb": 691.39
+        },
+        "output_png": "reports/phase8_frames/presenter_rembg_cutout.png"
+      }
+    },
+    {
+      "id": "TEST 05",
+      "name": "Segmentation mask generation (MediaPipe)",
+      "passed": true,
+      "status": "VERIFIED",
+      "evidence": {
+        "model": "selfie_segmenter.tflite",
+        "foreground_coverage": 0.5302,
+        "perf": {
+          "engine": "mediapipe",
+          "frames": 1,
+          "mean_ms": 100.12,
+          "fps_estimate": 9.99,
+          "peak_rss_mb": 706.16
+        },
+        "output_png": "reports/phase8_frames/presenter_mediapipe_cutout.png"
+      }
+    },
+    {
+      "id": "TEST 06",
+      "name": "Temporal mask stabilization & scene-cut reset",
+      "passed": true,
+      "status": "VERIFIED",
+      "evidence": {
+        "stabilizer_summary": {
+          "frames_processed": 12,
+          "scene_cuts_detected": 2,
+          "scene_cut_frames": [
+            8,
+            9
+          ],
+          "raw_mean_mask_mad": 0.03029,
+          "stabilized_mean_mask_mad": 0.00606,
+          "flicker_reduction_pct": 79.99
+        },
+        "mask_qc": {
+          "passed": true,
+          "frames": 12,
+          "coverage_range": [
+            0.5286,
+            0.5422
+          ],
+          "mean_flicker_mad": 0.00771,
+          "mean_soft_alpha_ratio": 0.019,
+          "issues": [],
+          "subjective_note": "Automated checks cannot judge artistic hair-edge quality; inspect key frames visually."
+        }
+      }
+    },
+    {
+      "id": "TEST 07",
+      "name": "Face, pose & hand landmark detection",
+      "passed": true,
+      "status": "VERIFIED",
+      "evidence": {
+        "sample_frame": {
+          "frame": 2,
+          "pts_ms": 66.67,
+          "face_bbox": {
+            "x": 193,
+            "y": 241,
+            "w": 167,
+            "h": 167
+          },
+          "face_confidence": 0.9614,
+          "face_landmarks_count": 478,
+          "head_center_px": [
+            273.1,
+            324.0
+          ],
+          "pose_landmarks_count": 33,
+          "subject_center_px": [
+            275.2,
+            509.5
+          ],
+          "shoulder_span_px": 318.7,
+          "dynamic_scale_proxy": 1.35,
+          "hands_detected": 1,
+          "hand_landmarks_counts": [
+            21
+          ],
+          "gesture_velocity_px": 5.92,
+          "inference_ms": 141.22
+        },
+        "tracking_qc": {
+          "passed": true,
+          "frames": 6,
+          "face_detected_frames": 6,
+          "dropout_ratio": 0.0,
+          "max_center_jump_px": 5.7,
+          "issues": []
+        },
+        "tracking_json": "reports/phase8_frames/tracking_phase8.json"
+      }
+    },
+    {
+      "id": "TEST 08",
+      "name": "Transparent foreground compositing (VP9 alpha WebM)",
+      "passed": true,
+      "status": "VERIFIED",
+      "evidence": {
+        "file": "reports/phase8_frames/presenter_alpha_test.webm",
+        "size_bytes": 63831,
+        "codec": "vp9",
+        "pix_fmt": "yuv420p",
+        "alpha_mode": "1"
+      }
+    },
+    {
+      "id": "TEST 09",
+      "name": "Foreground & background graphic occlusion",
+      "passed": true,
+      "status": "VERIFIED",
+      "evidence": {
+        "fg_badge_delta_over_presenter": 114.73,
+        "safe_zone_and_face_qc": {
+          "passed": true,
+          "face_overlap_ratio": 0.0,
+          "safe_zone": {
+            "x_min": 32.4,
+            "x_max": 475.2,
+            "y_min": 57.599999999999994,
+            "y_max": 825.6
+          },
+          "issues": []
+        },
+        "output_png": "reports/phase8_frames/composite_9layer_occlusion.png"
+      }
+    },
+    {
+      "id": "TEST 10",
+      "name": "Speech timestamp to graphics timeline (EN/HI/Hinglish)",
+      "passed": true,
+      "status": "VERIFIED",
+      "evidence": {
+        "valid": true,
+        "errors": [],
+        "concepts": [
+          "data_metric",
+          "comparison_carousel",
+          "call_to_action"
+        ],
+        "language_hints": [
+          "english_or_romanized_hinglish",
+          "english_or_romanized_hinglish",
+          "hinglish_mixed"
+        ],
+        "timeline_json": "reports/phase8_frames/phase8_visual_timeline.json"
+      }
+    },
+    {
+      "id": "TEST 11",
+      "name": "3D graphics & presenter layer integration (Remotion+Three.js)",
+      "passed": true,
+      "status": "VERIFIED",
+      "evidence": {
+        "rc": 0,
+        "render_seconds": 67.31,
+        "raw_mp4_bytes": 313869,
+        "stderr_tail": ""
+      }
+    },
+    {
+      "id": "TEST 12",
+      "name": "Final MP4 rendering, audio safety & FFprobe QC",
+      "passed": true,
+      "status": "VERIFIED",
+      "evidence": {
+        "final_mp4": "exports/smoke_phase8_spatial_3s_540x960_30fps.mp4",
+        "size_bytes": 434482,
+        "video_qc": {
+          "passed": true,
+          "resolution": "540x960",
+          "codec": "h264",
+          "pix_fmt": "yuv420p",
+          "fps": "30/1",
+          "frames": 90,
+          "duration_s": 3.0,
+          "has_audio": true,
+          "av_drift_s": 0.0,
+          "sample_frame_mads": [
+            24.589,
+            22.665
+          ],
+          "issues": [],
+          "subjective_note": "Final pacing, readability, and aesthetic polish require human visual review."
+        },
+        "audio_qc": {
+          "file": "/home/antigravity/srk-prof/saqib-ai-video-generation/exports/smoke_phase8_spatial_3s_540x960_30fps.mp4",
+          "peak_dbfs": -1.312287,
+          "rms_dbfs": -18.656901,
+          "clipping_detected": false
+        }
+      }
+    }
+  ]
+}
